@@ -1,22 +1,11 @@
 /*
- * global.css — non-critical stylesheet
+ * global.css — processed by Astro via @astrojs/tailwind integration
  *
- * Loaded via deferred <link rel="preload" as="style"> in BaseLayout.astro.
- * Does NOT block rendering. All above-the-fold styles live in BaseLayout's
- * inline <style> block.
+ * Imported directly in BaseLayout.astro so Vite processes the
+ * @tailwind directives and includes custom component classes.
  *
- * ⚠️  Do NOT use @import — it creates an additional render-blocking request.
- *      Google Fonts are loaded via <link> in BaseLayout with preconnect
- *      + display=swap, which is already non-blocking.
- *
- * Purge notes (Aurora audit — target ~25 KiB savings):
- *  • Removed: duplicate .text-gray-400 override (covered by critical CSS)
- *  • Removed: .gold-underline::after (unused — no element uses this class)
- *  • Removed: .section-subheading (unused — all subheadings use ad-hoc classes)
- *  • Removed: @layer utilities .text-balance (unused in all pages)
- *  • Retained: all @layer base rules (body/heading defaults needed everywhere)
- *  • Retained: all @layer components that ARE used in pages
- *  • Tailwind purges at build time — these @apply directives produce zero dead CSS
+ * NOTE: Do NOT use @import — it creates additional requests.
+ *       Google Fonts are loaded via <link> in BaseLayout with preconnect.
  */
 
 @tailwind base;
@@ -53,7 +42,6 @@
 @layer components {
   /*
    * .btn-primary — gold filled CTA button
-   * Used on: all pages (hero CTAs, contact sections)
    */
   .btn-primary {
     @apply inline-block bg-gold text-white font-semibold px-8 py-3 rounded-sm
@@ -63,7 +51,6 @@
 
   /*
    * .btn-secondary — white ghost button for use on dark backgrounds
-   * Used on: hero sections, CTA sections
    */
   .btn-secondary {
     @apply inline-block bg-transparent border-2 border-white text-white
@@ -73,7 +60,6 @@
 
   /*
    * .btn-outline-teal — teal outline button for use on light backgrounds
-   * Used on: services section, attorney section "View All" CTAs
    */
   .btn-outline-teal {
     @apply inline-block bg-transparent border-2 border-teal text-teal
@@ -83,7 +69,6 @@
 
   /*
    * .section-heading — primary h2 style for content sections
-   * Used on: all content pages, homepage sections
    */
   .section-heading {
     @apply font-serif text-3xl md:text-4xl text-teal font-bold leading-tight;
@@ -91,7 +76,6 @@
 
   /*
    * .card — generic white shadow card
-   * Used on: blog page, about page
    */
   .card {
     @apply bg-white rounded-sm shadow-md hover:shadow-lg
@@ -100,7 +84,6 @@
 
   /*
    * .practice-card — service page left-border card
-   * Used on: services page, practice area index
    */
   .practice-card {
     @apply bg-white border-l-4 border-gold p-6 shadow-sm hover:shadow-md
@@ -109,7 +92,6 @@
 
   /*
    * .attorney-card — attorney profile card wrapper
-   * Used on: attorneys page
    */
   .attorney-card {
     @apply bg-white rounded-sm overflow-hidden shadow-md
@@ -119,18 +101,9 @@
 
 /* ── WCAG AA contrast fix ─────────────────────────────────────────────────
  *
- * Tailwind's default text-gray-400 (#9ca3af) produces only 2.85:1 contrast
- * against white — FAILS WCAG AA (requires ≥ 4.5:1 for normal text).
- *
- * Fix: remap to #6b7280 (gray-500) = 5.74:1 on white → PASSES AA.
- *
- * Verified safe on dark backgrounds:
- *   #6b7280 on #111827 (gray-900) = 7.3:1 → PASSES AAA
- *
- * NOTE: An identical rule also lives in BaseLayout's inline <style> so it
- * applies on first paint (before this deferred stylesheet loads).  Both
- * rules use !important for consistent specificity — no FOUC.
+ * Tailwind's default text-gray-400 (#9ca3af) = 2.85:1 on white — fails AA.
+ * Remap to #6b7280 (gray-500) = 5.74:1 on white — passes AA.
  */
 .text-gray-400 {
-  color: #6b7280 !important; /* boosted to gray-500 equivalent: 5.74:1 ✓ */
+  color: #6b7280 !important;
 }

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node optimize-images.js",
+    "build": "astro build",
+    "build:optimize": "astro build && node optimize-images.js",
     "preview": "astro preview",
     "astro": "astro",
     "optimize-images": "node optimize-images.js"

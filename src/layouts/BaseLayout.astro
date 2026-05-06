@@ -1,9 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-// NOTE: global.css is intentionally NOT imported here via Astro's import.
-// It is loaded below via a deferred <link> to avoid render-blocking.
-// All above-the-fold styles are inlined in the <style> block in <head>.
+import '../styles/global.css';
 
 export interface Props {
   title: string;
@@ -46,20 +44,11 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : siteUrl + ogImage
 
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- ── Preconnect first-party and third-party origins — eliminates DNS+TLS latency ── -->
+    <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- External bar association logo CDN: preconnect removes TCP+TLS from critical path -->
-    <link rel="preconnect" href="https://divorcewithaplan.com" />
-    <!-- DNS prefetch as a fallback for browsers that don't support preconnect -->
-    <link rel="dns-prefetch" href="https://divorcewithaplan.com" />
 
-    <!-- ── LCP image preload — MUST be before any CSS links for max benefit ── -->
-    <!--
-      Preloading hero-landing.webp (the optimised Sharp-generated WebP) moves
-      it to the very front of the fetch queue before the browser parses <body>.
-      fetchpriority="high" further elevates it above other high-priority items.
-    -->
+    <!-- LCP image preload — must be before any CSS links -->
     <link
       rel="preload"
       as="image"
@@ -68,13 +57,7 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : siteUrl + ogImage
       fetchpriority="high"
     />
 
-    <!-- ── Critical above-the-fold CSS (inlined — zero render-blocking) ── -->
-    <!--
-      These styles cover everything visible in the initial viewport:
-      body/typography base, header skeleton, hero skeleton, and key utility
-      classes.  Because they are inlined the browser can paint the first
-      frame without waiting for any external stylesheet.
-    -->
+    <!-- Critical above-the-fold CSS (inlined — zero render-blocking) -->
     <style>
       /* ── Reset & box model ──────────────────────────────────────────── */
       *, *::before, *::after { box-sizing: border-box; }
@@ -133,7 +116,7 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : siteUrl + ogImage
       .text-gold  { color: #B8860B; }
       .bg-gold    { background-color: #B8860B; }
 
-      /* ── Mobile menu animation (GPU-composited, no reflow) ──────────── */
+      /* ── Mobile menu animation ──────────────────────────────────────── */
       #mobile-menu {
         overflow: hidden;
         max-height: 0;
@@ -149,22 +132,7 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : siteUrl + ogImage
       }
     </style>
 
-    <!-- ── Non-critical CSS: async load via preload + onload swap ────────── -->
-    <!--
-      The rel="preload" + onload trick downloads the stylesheet without
-      blocking rendering.  The browser fetches it at high priority in the
-      background; onload immediately promotes rel to "stylesheet".
-      The <noscript> fallback ensures styles load in JS-disabled browsers.
-    -->
-    <link
-      rel="preload"
-      href="/styles/global.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript><link rel="stylesheet" href="/styles/global.css" /></noscript>
-
-    <!-- ── Google Fonts: non-blocking deferred load ─────────────────────── -->
+    <!-- Google Fonts: non-blocking deferred load -->
     <link
       rel="preload"
       as="style"
@@ -198,7 +166,7 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : siteUrl + ogImage
     <meta name="twitter:image" content={absoluteOgImage} />
     <meta name="twitter:image:alt" content="Child Custody with a Plan — Maryland Family Law Attorneys" />
 
-    <!-- Global LegalService + Organization Schema (present on all pages) -->
+    <!-- Global LegalService + Organization Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
