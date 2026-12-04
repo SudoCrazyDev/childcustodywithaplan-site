@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SERVICES } from '../../data/services';
+import { breadcrumbs } from '../../lib/schema';
+import hero from '../../assets/hero-landing.png';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }];
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Maryland Family Law Blog — Custody & Divorce Resources" description="Practical articles on Maryland child custody, divorce, alimony, and property division from the attorneys at Child Custody with a Plan." schema={[breadcrumbs(crumbs), { '@type': 'Blog', name: 'Child Custody with a Plan Blog', url: 'https://childcustodywithaplan.com/blog' }]}>
+  <PageHero eyebrow="Legal resources" title="Maryland Family Law Blog" lede="Practical legal information to help Maryland families navigate child custody, divorce, and family law with confidence." crumbs={crumbs} image={hero} />
+
+  <section class="container-x py-16 lg:py-24">
+    {posts.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p) => (
+          <a href={`/blog/${p.id}`} class="group card flex flex-col no-underline hover:border-copper">
+            <p class="eyebrow !text-[11px]">{p.data.category}</p>
+            <h2 class="mt-3 text-2xl group-hover:text-copper-600">{p.data.title}</h2>
+            <p class="mt-3 flex-1 text-[15px] text-ink/75">{p.data.description}</p>
+            <time datetime={p.data.pubDate.toISOString()} class="mt-5 text-sm text-slate">{fmt(p.data.pubDate)}</time>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div>
+        <h2 class="text-3xl sm:text-4xl">Maryland Family Law Guides</h2>
+        <div class="rule mt-4"></div>
+        <p class="mt-5 max-w-2xl text-ink/80">New articles are on the way. In the meantime, our practice-area guides explain how Maryland courts handle each issue.</p>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s) => (
+            <a href={`/${s.slug}`} class="group card no-underline hover:border-copper">
+              <h3 class="text-xl group-hover:text-copper-600">{s.name}</h3>
+              <p class="mt-2 text-[15px] text-ink/75">{s.faqs[0].q}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+    <p class="mt-14 border-t border-navy/10 pt-6 text-[13px] text-slate">
+      <strong>Legal information disclaimer:</strong> Articles on this blog are general information, not legal advice, and do not create an attorney-client relationship. Family law matters are highly fact-specific — please consult a licensed Maryland attorney about your situation.
+    </p>
+  </section>
+  <CtaBand />
+</Base>

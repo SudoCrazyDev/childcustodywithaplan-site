@@ -1,0 +1,13 @@
+---
+import Seal from './Seal.astro';
+interface Props { tone?: 'navy' | 'light' }
+const { tone = 'navy' } = Astro.props;
+const text = tone === 'navy' ? 'text-navy' : 'text-cream';
+---
+<a href="/" class={`flex items-center gap-3 no-underline ${text}`} aria-label="Child Custody with a Plan — home">
+  <Seal class="h-12 w-12 shrink-0 sm:h-14 sm:w-14" tone={tone} title="" />
+  <span class="flex flex-col leading-none">
+    <span class="font-serif text-[19px] font-semibold uppercase tracking-[0.14em] sm:text-[21px]">Child Custody</span>
+    <span class="mt-1 font-serif text-[15px] italic tracking-wide text-copper sm:text-base">with a Plan</span>
+  </span>
+</a>

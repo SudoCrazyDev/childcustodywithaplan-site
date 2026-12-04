@@ -1,20 +1,36 @@
 {
-  "name": "child-custody-with-a-plan",
+  "name": "childcustodywithaplan",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "private": true,
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
     "build": "astro build",
-    "build:optimize": "astro build && node optimize-images.js",
     "preview": "astro preview",
-    "astro": "astro",
-    "optimize-images": "node optimize-images.js"
+    "check": "astro check",
+    "check:content": "node scripts/check-content.mjs",
+    "check:dist": "node scripts/check-content.mjs --dist",
+    "verify": "astro check && astro build && node scripts/check-content.mjs --dist"
   },
   "dependencies": {
-    "astro": "^4.15.0",
-    "@astrojs/tailwind": "^5.1.0",
-    "tailwindcss": "^3.4.0",
-    "sharp": "^0.33.4"
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource-variable/open-sans": "^5.3.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.27.7": true,
+    "sharp@0.34.5": true,
+    "sharp@0.35.5": true
+  },
+  "devDependencies": {
+    "js-yaml": "^4.3.2",
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.3"
   }
 }

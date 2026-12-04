@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { SITE } from '../data/site';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  crumbs?: { name: string; href: string }[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+  ctaLabel?: string;
+}
+const { eyebrow, title, lede, crumbs = [], image, imageAlt = "Child Custody with a Plan law office in Maryland", ctaLabel = 'Schedule a Consultation' } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-navy text-white">
+  {image && (
+    <Image src={image} alt={imageAlt} widths={[640, 960, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+  )}
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/95 via-navy/85 to-navy/55"></div>
+  <div class="container-x py-16 sm:py-20 lg:py-24">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="mb-6 text-[13px] text-lavender">
+        <ol class="flex flex-wrap items-center gap-2">
+          {crumbs.map((c, i) => (
+            <li class="flex items-center gap-2">
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {i < crumbs.length - 1 ? <a href={c.href} class="no-underline hover:text-white">{c.name}</a> : <span aria-current="page" class="text-white">{c.name}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow !text-copper-300">{eyebrow}</p>}
+    <h1 class="mt-3 max-w-3xl text-4xl !text-white sm:text-5xl lg:text-[56px]">{title}</h1>
+    <div class="rule mt-6"></div>
+    {lede && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/90">{lede}</p>}
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/free-consultation" class="btn-primary">{ctaLabel}</a>
+      <a href={SITE.phoneHref} class="btn-light">Call {SITE.phone}</a>
+    </div>
+  </div>
+</section>

@@ -1,104 +1,62 @@
 ---
-const services = [
-  { label: 'Divorce', href: '/divorce' },
-  { label: 'Asset Division', href: '/asset-division' },
-  { label: 'Divorces Involving Businesses', href: '/divorces-involving-businesses' },
-  { label: 'Divorce Lawyer for Professionals', href: '/divorce-lawyer-for-professionals' },
-  { label: 'High Net Worth Divorce', href: '/high-net-worth-divorce' },
-  { label: 'Spousal Support', href: '/spousal-support' },
-  { label: 'Child Custody', href: '/child-custody' },
-  { label: 'Child Custody Modification', href: '/child-custody-modification' },
-];
-
+import Logo from './Logo.astro';
+import { SITE, OFFICES, BADGES } from '../data/site';
+import { SERVICES } from '../data/services';
 const year = new Date().getFullYear();
 ---
-
-<footer class="bg-gray-900 text-gray-300">
-  <!-- Main footer -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-    <!-- Brand -->
-    <div class="lg:col-span-1">
-      <a href="/" class="flex flex-col leading-tight mb-4">
-        <span class="font-serif text-xl font-bold text-white">Child Custody</span>
-        <span class="font-serif text-xl font-bold text-gold">with a Plan</span>
-      </a>
-      <p class="text-sm text-gray-400 mb-5 leading-relaxed">
-        Where Child Custody Meets Strategy. Maryland family law attorneys dedicated to protecting your family and securing your future.
-      </p>
-      <p class="text-xs text-gray-500">Founded 2013 &nbsp;|&nbsp; Serving All of Maryland</p>
-    </div>
-
-    <!-- Services -->
-    <div>
-      <h3 class="font-semibold text-white mb-4 uppercase tracking-wider text-xs">Our Services</h3>
-      <ul class="space-y-2">
-        {services.map((s) => (
-          <li>
-            <a href={s.href} class="text-sm text-gray-400 hover:text-gold transition-colors">
-              {s.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <!-- Quick Links -->
-    <div>
-      <h3 class="font-semibold text-white mb-4 uppercase tracking-wider text-xs">Quick Links</h3>
-      <ul class="space-y-2">
-        <li><a href="/about" class="text-sm text-gray-400 hover:text-gold transition-colors">About the Firm</a></li>
-        <li><a href="/attorneys" class="text-sm text-gray-400 hover:text-gold transition-colors">Our Attorneys</a></li>
-        <li><a href="/services" class="text-sm text-gray-400 hover:text-gold transition-colors">All Services</a></li>
-        <li><a href="/blog" class="text-sm text-gray-400 hover:text-gold transition-colors">Blog &amp; Resources</a></li>
-        <li><a href="/contact" class="text-sm text-gray-400 hover:text-gold transition-colors">Contact Us</a></li>
-        <li><a href="/contact" class="text-sm text-gold hover:text-gold-300 font-semibold transition-colors">Schedule a Consultation</a></li>
-      </ul>
-    </div>
-
-    <!-- Contact -->
-    <div>
-      <h3 class="font-semibold text-white mb-4 uppercase tracking-wider text-xs">Contact Us</h3>
-      <div class="space-y-4 text-sm">
-        <div>
-          <p class="text-gold font-semibold mb-1">Phone</p>
-          <a href="tel:+12403267712" class="text-gray-400 hover:text-white transition-colors">(240) 326-7712</a>
-        </div>
-        <div>
-          <p class="text-gold font-semibold mb-1">Rockville Office</p>
-          <address class="not-italic text-gray-400 leading-relaxed">
-            100 Park Ave Suite 205<br />
-            Rockville, MD 20850
-          </address>
-        </div>
-        <div>
-          <p class="text-gold font-semibold mb-1">Baltimore Office</p>
-          <address class="not-italic text-gray-400 leading-relaxed">
-            1537 Light St #100<br />
-            Baltimore, MD 21230
-          </address>
-        </div>
-        <div>
-          <p class="text-gold font-semibold mb-1">Hours</p>
-          <p class="text-gray-400">Mon – Fri: 9AM – 9PM</p>
-        </div>
-      </div>
+<footer class="bg-ink text-white/80">
+  <div class="border-b border-white/10 bg-navy">
+    <div class="container-x flex flex-wrap items-center justify-center gap-x-10 gap-y-6 py-8">
+      <span class="eyebrow !text-lavender">Proud member of</span>
+      {BADGES.map((b) => <img src={b.src} alt={b.alt} loading="lazy" decoding="async" class="h-12 w-auto opacity-90" height="48" />)}
     </div>
   </div>
-
-  <!-- Disclaimer -->
-  <div class="border-t border-gray-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-      <p class="text-xs text-gray-500 leading-relaxed mb-4">
-        <strong class="text-gray-400">Attorney Advertising Disclaimer:</strong> The information on this website is for general informational purposes only and does not constitute legal advice. No attorney-client relationship is formed by viewing or using this website. Past results do not guarantee similar outcomes. Child Custody with a Plan is licensed to practice law in Maryland, Virginia, and Washington D.C.
+  <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div>
+      <Logo tone="light" />
+      <p class="mt-6 max-w-sm text-[15px] leading-relaxed">
+        Maryland child custody and family law attorneys serving Rockville, Baltimore, and families across Maryland since {SITE.founded}.
+        A practice of <a href={SITE.parentBrand.url} class="text-copper-300 underline">{SITE.parentBrand.name}</a>.
       </p>
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
-        <p>&copy; {year} Child Custody with a Plan. All rights reserved.</p>
-        <div class="flex gap-4">
-          <a href="/contact" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
-          <a href="/contact" class="hover:text-gray-300 transition-colors">Terms of Use</a>
-          <a href="/sitemap.xml" class="hover:text-gray-300 transition-colors">Sitemap</a>
-        </div>
-      </div>
+      <a href={SITE.phoneHref} class="mt-6 inline-block font-serif text-3xl text-white no-underline hover:text-copper-300">{SITE.phone}</a>
+      <p class="mt-1 text-sm">{SITE.hours}</p>
+    </div>
+    <div>
+      <h2 class="eyebrow !text-copper-300">Practice Areas</h2>
+      <ul class="mt-5 space-y-2.5 text-[15px]">
+        {SERVICES.map((s) => <li><a href={`/${s.slug}`} class="no-underline hover:text-white">{s.name}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="eyebrow !text-copper-300">The Firm</h2>
+      <ul class="mt-5 space-y-2.5 text-[15px]">
+        <li><a href="/about" class="no-underline hover:text-white">About Us</a></li>
+        <li><a href="/attorneys" class="no-underline hover:text-white">Our Attorneys</a></li>
+        <li><a href="/services" class="no-underline hover:text-white">All Services</a></li>
+        <li><a href="/blog" class="no-underline hover:text-white">Blog</a></li>
+        <li><a href="/free-consultation" class="no-underline hover:text-white">Free Consultation</a></li>
+        <li><a href="/contact" class="no-underline hover:text-white">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="eyebrow !text-copper-300">Offices</h2>
+      {OFFICES.map((o) => (
+        <address class="mt-5 not-italic text-[15px] leading-relaxed">
+          <strong class="font-serif text-lg font-normal text-white">{o.city}</strong><br />
+          {o.street}<br />{o.city}, {o.state} {o.zip}<br />
+          <a href={o.maps} class="text-copper-300 underline" rel="noopener" target="_blank">Get directions</a>
+        </address>
+      ))}
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col gap-3 py-6 text-[13px] text-white/60 md:flex-row md:items-center md:justify-between">
+      <p>© {year} {SITE.name}. All rights reserved. Attorney advertising.</p>
+      <p class="flex gap-5">
+        <a href="/disclaimer" class="no-underline hover:text-white">Disclaimer</a>
+        <a href="/privacy-policy" class="no-underline hover:text-white">Privacy Policy</a>
+        <a href="/sitemap-index.xml" class="no-underline hover:text-white">Sitemap</a>
+      </p>
     </div>
   </div>
 </footer>

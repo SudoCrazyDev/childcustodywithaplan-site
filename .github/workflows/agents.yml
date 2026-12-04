@@ -1,0 +1,47 @@
+# Schedules for the site agents. Times are UTC.
+# Run one by hand: Actions > agents > Run workflow > pick a job.
+name: agents
+
+on:
+  schedule:
+    - cron: '0 13 * * 1'   # Monday 09:00 ET: new article
+    - cron: '0 13 * * 4'   # Thursday 09:00 ET: SEO/AEO audit
+    - cron: '0 14 3 * *'   # 3rd of each month: content refresh
+  workflow_dispatch:
+    inputs:
+      job:
+        type: choice
+        options: [content, audit, refresh]
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  id-token: write
+
+jobs:
+  content:
+    if: github.event.schedule == '0 13 * * 1' || inputs.job == 'content'
+    uses: ./.github/workflows/agent-run.yml
+    with:
+      job: content
+      allowed_paths: 'src/content/blog/ .github/agents/topics.md'
+    secrets: inherit
+
+  audit:
+    if: github.event.schedule == '0 13 * * 4' || inputs.job == 'audit'
+    uses: ./.github/workflows/agent-run.yml
+    with:
+      job: audit
+      allowed_paths: 'src/ public/robots.txt .github/agents/audit-log.md'
+      max_turns: 100
+    secrets: inherit
+
+  refresh:
+    if: github.event.schedule == '0 14 3 * *' || inputs.job == 'refresh'
+    uses: ./.github/workflows/agent-run.yml
+    with:
+      job: refresh
+      allowed_paths: 'src/content/blog/ src/data/services.ts .github/agents/audit-log.md'
+      max_turns: 100
+    secrets: inherit

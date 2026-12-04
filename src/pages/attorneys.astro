@@ -1,295 +1,62 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import CTASection from '../components/CTASection.astro';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ATTORNEYS } from '../data/attorneys';
+import { SITE } from '../data/site';
+import { breadcrumbs, orgRef } from '../lib/schema';
+import hero from '../assets/hero-landing.png';
 
-const attorneys = [
-  {
-    name: 'Monique Nettleford-Bruce',
-    title: 'Associate Attorney',
-    initials: 'MN',
-    barAdmissions: ['Maryland', 'Virginia'],
-    education: [
-      { degree: 'J.D.', school: 'American University Washington College of Law' },
-      { degree: 'B.A., Political Science (magna cum laude)', school: 'University of Arizona' },
-    ],
-    distinctions: ['Editor-in-Chief, The Modern American Law Brief'],
-    priorExperience: ['Staff Attorney, Maryland Legal Aid (housing, custody, divorce, public benefits)'],
-    bio: [
-      'Monique Nettleford-Bruce is a compassionate and strategic family law attorney who brings both intellectual rigor and genuine empathy to every case she handles. Originally from Arizona, her life and education have spanned the United States and abroad, giving her a broad perspective she brings to every client relationship.',
-      'At American University Washington College of Law, Monique distinguished herself as Editor-in-Chief of The Modern American Law Brief, demonstrating both her scholarly excellence and her leadership capabilities. Her commitment to access to justice led her to serve as a Staff Attorney at Maryland Legal Aid, where she represented individuals navigating housing instability, custody disputes, divorce proceedings, and public benefits challenges.',
-      'That experience working alongside clients who faced significant obstacles with limited resources gave Monique a unique depth of perspective. She understands the stakes involved in family law matters — not just legally, but personally — and she channels that understanding into focused, effective advocacy for every client she serves.',
-      'Monique is admitted to practice in Maryland and Virginia and brings comprehensive knowledge of both states\' family law statutes, procedural rules, and court culture.',
-    ],
-    focusAreas: ['Child Custody', 'Divorce', 'Spousal Support', 'Asset Division', 'Family Law Appeals'],
-  },
-  {
-    name: 'Aysia Stockton',
-    title: 'Associate Attorney',
-    initials: 'AS',
-    barAdmissions: ['Maryland', 'Washington D.C.'],
-    education: [
-      { degree: 'J.D. (2020)', school: 'Appalachian School of Law, Grundy, Virginia' },
-      { degree: 'B.S., Criminal Justice', school: 'Clark Atlanta University' },
-    ],
-    distinctions: [
-      'Executive Board Member, Black Law Students Association',
-      'Senior Editor, Law Journal — Appalachian School of Law',
-    ],
-    priorExperience: [
-      'Deputy Clerk, Richmond General District Court, Virginia',
-      'Associate Attorney, Rusz Legal Services, Edgewater, MD',
-    ],
-    bio: [
-      'Aysia Stockton is a Maryland and Washington D.C.-licensed family law attorney whose background spans the courtroom, the clerk\'s office, and the classroom. A native of Richmond, Virginia, Aysia brings a multifaceted perspective to family law practice — one shaped by her experience on both sides of the judicial process.',
-      'After earning her B.S. in Criminal Justice from Clark Atlanta University, Aysia served as a Deputy Clerk for the Richmond General District Court for two years. That hands-on experience inside the court system gave her an invaluable understanding of court procedures, judicial expectations, and the practical realities of litigation that most attorneys never acquire.',
-      'At Appalachian School of Law, Aysia demonstrated academic leadership as an Executive Board Member of the Black Law Students Association and as a Senior Editor of the Law Journal. She earned both her Juris Master\'s degree in 2018 and her J.D. in 2020, then promptly passed the bar examinations in both Maryland and Washington D.C.',
-      'Prior to joining Child Custody with a Plan, Aysia practiced at Rusz Legal Services in Edgewater, Maryland, where she was recognized for her compassionate and thorough representation in divorce and custody matters. That recognition reflects the standard she sets for every client: rigorous preparation, clear communication, and a tenacious commitment to their best interests.',
-    ],
-    focusAreas: ['Child Custody', 'Child Custody Modification', 'Divorce', 'Family Law', 'Domestic Matters'],
-  },
-  {
-    name: 'Stephen Lincoln',
-    title: 'Associate Attorney',
-    initials: 'SL',
-    barAdmissions: ['Admitted to Practice Law in Maryland & Illinois'],
-    education: [
-      { degree: 'J.D.', school: 'DePaul University College of Law' },
-      { degree: 'B.A.', school: 'University of Wisconsin-Madison' },
-    ],
-    distinctions: [],
-    priorExperience: [],
-    bio: [
-      'Stephen Lincoln is a family law attorney admitted to practice in Maryland and Illinois, bringing a cross-jurisdictional perspective to the firm\'s practice. His legal training at DePaul University College of Law equipped him with a rigorous foundation in family law, litigation strategy, and client advocacy.',
-      'Stephen\'s academic background at the University of Wisconsin-Madison provided the analytical and communication skills that underpin his approach to complex family law matters. He is committed to helping clients navigate the challenges of divorce, custody, and related proceedings with clarity, purpose, and strategic focus.',
-      'At Child Custody with a Plan, Stephen works alongside the firm\'s experienced team to deliver the thorough, client-centered representation that families in Maryland deserve. His dual-state bar admission reflects both his dedication to professional development and his ability to serve clients with diverse legal needs.',
-    ],
-    focusAreas: ['Child Custody', 'Divorce', 'Asset Division', 'Spousal Support', 'Family Law'],
-  },
-];
-
-const attorneysSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://childcustodywithaplan.com/attorneys/#webpage",
-      "url": "https://childcustodywithaplan.com/attorneys",
-      "name": "Maryland Family Law Attorneys — Child Custody with a Plan Legal Team",
-      "description": "Meet the attorneys at Child Custody with a Plan. Experienced Maryland family law attorneys serving Rockville, Baltimore, and all of Maryland. Consultations available.",
-      "isPartOf": { "@id": "https://childcustodywithaplan.com/#website" },
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://childcustodywithaplan.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Our Attorneys", "item": "https://childcustodywithaplan.com/attorneys" }
-        ]
-      }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://childcustodywithaplan.com/attorneys/#monique",
-      "name": "Monique Nettleford-Bruce",
-      "jobTitle": "Family Law Attorney",
-      "description": "Maryland and Virginia licensed family law attorney specializing in child custody, divorce, and spousal support. Former Maryland Legal Aid staff attorney.",
-      "worksFor": { "@id": "https://childcustodywithaplan.com/#legalservice" },
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "American University Washington College of Law" },
-        { "@type": "CollegeOrUniversity", "name": "University of Arizona" }
-      ],
-      "knowsAbout": ["Child Custody Law Maryland", "Divorce Law Maryland", "Spousal Support", "Asset Division"],
-      "hasCredential": [
-        { "@type": "EducationalOccupationalCredential", "name": "Juris Doctor", "credentialCategory": "degree" }
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://childcustodywithaplan.com/attorneys/#aysia",
-      "name": "Aysia Stockton",
-      "jobTitle": "Family Law Attorney",
-      "description": "Maryland and Washington D.C. licensed family law attorney specializing in child custody, custody modification, and divorce. Former Deputy Clerk, Richmond General District Court.",
-      "worksFor": { "@id": "https://childcustodywithaplan.com/#legalservice" },
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "Appalachian School of Law" },
-        { "@type": "CollegeOrUniversity", "name": "Clark Atlanta University" }
-      ],
-      "knowsAbout": ["Child Custody Maryland", "Child Custody Modification Maryland", "Divorce Law Maryland"],
-      "hasCredential": [
-        { "@type": "EducationalOccupationalCredential", "name": "Juris Doctor", "credentialCategory": "degree" }
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://childcustodywithaplan.com/attorneys/#stephen",
-      "name": "Stephen Lincoln",
-      "jobTitle": "Family Law Attorney",
-      "description": "Maryland and Illinois admitted family law attorney at Child Custody with a Plan. J.D., DePaul University College of Law; B.A., University of Wisconsin-Madison.",
-      "worksFor": { "@id": "https://childcustodywithaplan.com/#legalservice" },
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "DePaul University College of Law" },
-        { "@type": "CollegeOrUniversity", "name": "University of Wisconsin-Madison" }
-      ],
-      "knowsAbout": ["Child Custody Maryland", "Divorce Law Maryland", "Family Law Illinois"],
-      "hasCredential": [
-        { "@type": "EducationalOccupationalCredential", "name": "Juris Doctor", "credentialCategory": "degree" }
-      ]
-    }
-  ]
-});
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Our Attorneys', href: '/attorneys' }];
+const people = ATTORNEYS.map((a) => ({
+  '@type': 'Person',
+  '@id': `${SITE.url}/attorneys#${a.id}`,
+  name: a.name.replace(/, Esq\.$/, ''),
+  honorificSuffix: 'Esq.',
+  jobTitle: a.role,
+  worksFor: orgRef,
+  url: `${SITE.url}/attorneys#${a.id}`,
+  sameAs: [a.profileUrl],
+  knowsAbout: a.focus,
+  alumniOf: a.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.split(',').slice(1).join(',').split('—')[0].replace(/\(\d{4}\)/, '').trim() })),
+}));
+const list = (title: string, items?: string[]) => (items && items.length ? { title, items } : null);
 ---
+<Base title="Our Maryland Child Custody Attorneys" description="Meet the Maryland child custody and family law attorneys of Child Custody with a Plan: Steve Lincoln, Michael S. Barrett, and Lauren Walker." schema={[breadcrumbs(crumbs), ...people]}>
+  <PageHero eyebrow="The legal team" title="Maryland Family Law Attorneys" lede="Three senior attorneys with decades of combined courtroom and negotiation experience, focused on Maryland custody and family law." crumbs={crumbs} image={hero} />
 
-<BaseLayout
-  title="Our Maryland Family Law Attorneys | Child Custody with a Plan"
-  description="Meet the attorneys at Child Custody with a Plan — experienced Maryland family law attorneys in Rockville &amp; Baltimore. Child custody, divorce &amp; family law specialists. Contact us to schedule a consultation."
-  canonicalURL="https://childcustodywithaplan.com/attorneys"
-  ogImage="/images/hero-landing.webp"
-  schema={attorneysSchema}
->
-  <!-- Hero -->
-  <section class="bg-teal py-20 md:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="max-w-3xl">
-        <p class="text-gold font-semibold uppercase tracking-widest text-sm mb-4">The Legal Team</p>
-        <h1 class="font-serif text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
-          Maryland Family Law Attorneys
-        </h1>
-        <p class="text-lg text-teal-100 leading-relaxed">
-          Our attorneys combine academic distinction, public service experience, and private practice excellence to deliver family law representation that is both strategic and deeply personal — across child custody, divorce, and all family law matters in Maryland.
-        </p>
-      </div>
-    </div>
-  </section>
+  <nav aria-label="Attorneys" class="border-b border-navy/10 bg-sand">
+    <ul class="container-x flex flex-wrap gap-x-8 gap-y-2 py-4 text-[15px] font-semibold">
+      {ATTORNEYS.map((a) => <li><a href={`#${a.id}`} class="text-navy no-underline hover:text-copper-600">{a.name}</a></li>)}
+    </ul>
+  </nav>
 
-  <!-- Breadcrumb -->
-  <div class="bg-gray-50 border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-      <nav aria-label="Breadcrumb" class="text-sm text-gray-500 flex items-center gap-2">
-        <a href="/" class="hover:text-teal transition-colors">Home</a>
-        <span>/</span>
-        <span class="text-gray-800 font-medium">Our Attorneys</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Attorney Profiles -->
-  <section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
-      {attorneys.map((attorney, index) => (
-        <div class={'grid lg:grid-cols-3 gap-12 ' + (index % 2 === 1 ? 'lg:direction-rtl' : '')}>
-          <!-- Sidebar -->
-          <div class="lg:col-span-1">
-            <div class="bg-teal text-white p-8 rounded-sm sticky top-24">
-              <div class="w-24 h-24 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-white font-serif text-3xl font-bold mb-6">
-                {attorney.initials}
-              </div>
-              <h2 class="font-serif text-2xl font-bold mb-1">{attorney.name}</h2>
-              <p class="text-gold font-semibold text-sm uppercase tracking-wide mb-6">{attorney.title}</p>
-
-              <div class="space-y-4 text-sm">
-                <div>
-                  <p class="text-teal-300 font-semibold uppercase text-xs tracking-wider mb-2">Bar Admissions</p>
-                  <ul class="space-y-1">
-                    {attorney.barAdmissions.map((bar) => (
-                      <li class="flex items-center gap-2 text-teal-100">
-                        <svg class="w-3.5 h-3.5 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                        {bar}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div class="border-t border-teal-400 pt-4">
-                  <p class="text-teal-300 font-semibold uppercase text-xs tracking-wider mb-2">Education</p>
-                  <ul class="space-y-2">
-                    {attorney.education.map((edu) => (
-                      <li class="text-teal-100 leading-relaxed">
-                        <strong class="text-white">{edu.degree}</strong><br/>
-                        <span class="text-sm">{edu.school}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {attorney.distinctions.length > 0 && (
-                  <div class="border-t border-teal-400 pt-4">
-                    <p class="text-teal-300 font-semibold uppercase text-xs tracking-wider mb-2">Distinctions</p>
-                    <ul class="space-y-1">
-                      {attorney.distinctions.map((d) => (
-                        <li class="text-teal-100 text-sm">{d}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div class="border-t border-teal-400 pt-4">
-                  <p class="text-teal-300 font-semibold uppercase text-xs tracking-wider mb-2">Practice Focus</p>
-                  <div class="flex flex-wrap gap-1.5">
-                    {attorney.focusAreas.map((area) => (
-                      <span class="bg-white bg-opacity-10 text-white text-xs px-2 py-1 rounded-sm">{area}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-6 pt-6 border-t border-teal-400">
-                <a href="/contact" class="block bg-gold text-white text-center py-3 text-sm font-semibold uppercase tracking-wide hover:bg-gold-600 transition-colors rounded-sm">
-                  Consult with Our Team
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bio -->
-          <div class="lg:col-span-2">
-            <h2 class="font-serif text-3xl font-bold text-teal mb-2">{attorney.name}</h2>
-            <p class="text-gold font-semibold uppercase tracking-wide text-sm mb-6">{attorney.title}</p>
-            <div class="w-16 h-1 bg-gold mb-8"></div>
-            <div class="space-y-4 text-gray-600 leading-relaxed">
-              {attorney.bio.map((para) => (
-                <p>{para}</p>
-              ))}
-            </div>
-
-            {attorney.priorExperience.length > 0 && (
-              <div class="mt-10">
-                <h3 class="font-serif text-xl font-bold text-teal mb-4">Prior Experience</h3>
-                <ul class="space-y-3">
-                  {attorney.priorExperience.map((exp) => (
-                    <li class="flex items-start gap-3 text-gray-600">
-                      <span class="w-2 h-2 bg-gold rounded-full mt-2 flex-shrink-0"></span>
-                      <span>{exp}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div class="mt-10 bg-teal-50 p-6 rounded-sm border-l-4 border-teal">
-              <p class="text-teal font-semibold mb-2">Ready to work with our Maryland family law team?</p>
-              <p class="text-gray-600 text-sm mb-4">Schedule your consultation to discuss your <a href="/child-custody" class="text-teal hover:text-gold font-medium">custody</a> or <a href="/divorce" class="text-teal hover:text-gold font-medium">divorce</a> matter with our attorneys.</p>
-              <div class="flex flex-wrap gap-3">
-                <a href="/contact" class="btn-primary text-xs">Schedule a Consultation</a>
-                <a href="tel:+12403267712" class="btn-outline-teal text-xs">Call (240) 326-7712</a>
-              </div>
-            </div>
+  <div class="container-x divide-y divide-navy/10">
+    {ATTORNEYS.map((a, i) => (
+      <section id={a.id} class="grid scroll-mt-28 gap-10 py-16 lg:grid-cols-[340px_1fr] lg:py-20">
+        <aside class="space-y-6">
+          <Image src={a.photo} alt={`${a.name}, ${a.role}, Child Custody with a Plan`} widths={[340, 680]} sizes="(min-width:1024px) 340px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} class="aspect-[4/5] w-full max-w-[340px] rounded-[2px] object-cover object-top" />
+          {[list('Bar admissions', a.bars), list('Education', a.education), list('Honors', a.honors), list('Memberships', a.memberships), list('Experience', a.experience)].map((g) => g && (
+            <div><h3 class="eyebrow">{g.title}</h3><ul class="mt-2 space-y-1 text-[15px]">{g.items.map((e) => <li>{e}</li>)}</ul></div>
+          ))}
+        </aside>
+        <div>
+          <h2 class="text-4xl">{a.name}</h2>
+          <p class="eyebrow mt-2">{a.role}</p>
+          <div class="rule mt-5"></div>
+          <div class="mt-6 max-w-3xl space-y-5 text-[17px] text-ink/85">{a.bio.map((p) => <p>{p}</p>)}</div>
+          <ul class="mt-8 flex flex-wrap gap-2">
+            {a.focus.map((f) => <li class="rounded-[2px] bg-blush px-3 py-1 text-[13px] font-semibold text-navy">{f}</li>)}
+          </ul>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="/free-consultation" class="btn-primary">Consult with {a.name.split(' ')[0]}</a>
+            <a href={SITE.phoneHref} class="btn-ghost">Call {SITE.phone}</a>
+            <a href={a.profileUrl} class="ml-1 text-sm font-semibold text-navy underline decoration-copper/60" rel="noopener">Full profile on Divorce with a Plan</a>
           </div>
         </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Firm Values -->
-  <section class="py-16 bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-      <h2 class="section-heading mb-4">Our Commitment to Every Client</h2>
-      <p class="text-gray-600 leading-relaxed mb-8">
-        Every attorney at Child Custody with a Plan is selected not only for legal excellence, but for their dedication to client empowerment and community service. We believe that the best Maryland family law attorneys combine sharp legal minds with genuine empathy for the families they serve.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="/about" class="btn-outline-teal">About Our Firm</a>
-        <a href="/services" class="btn-primary">Our Services</a>
-      </div>
-    </div>
-  </section>
-
-  <CTASection />
-</BaseLayout>
+      </section>
+    ))}
+  </div>
+  <CtaBand />
+</Base>

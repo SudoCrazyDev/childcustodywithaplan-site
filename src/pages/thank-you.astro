@@ -1,0 +1,9 @@
+---
+import SimplePage from '../components/SimplePage.astro';
+import { SITE } from '../data/site';
+---
+<SimplePage title="Thank You — We Received Your Request" eyebrow="Request received" description="Thank you for contacting Child Custody with a Plan." noindex>
+  <p>A member of our team will contact you within one business day to schedule your confidential consultation.</p>
+  <p>If your matter is urgent, call us now at <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+  <p><a href="/child-custody">Read our Maryland child custody guide →</a></p>
+</SimplePage>

@@ -1,0 +1,22 @@
+---
+import { SITE } from '../data/site';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Ready to Protect What Matters Most?',
+  text = 'Our Maryland child custody and family law attorneys are ready to build your strategy. Schedule your consultation today.',
+} = Astro.props;
+---
+<section class="bg-blush">
+  <div class="container-x grid items-center gap-8 py-16 lg:grid-cols-[1.5fr_1fr] lg:py-20">
+    <div>
+      <p class="eyebrow">Take the next step</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl">{title}</h2>
+      <p class="mt-4 max-w-2xl text-lg text-ink/80">{text}</p>
+    </div>
+    <div class="flex flex-col gap-3 lg:items-end">
+      <a href="/free-consultation" class="btn-navy w-full sm:w-auto">Schedule a Consultation</a>
+      <a href={SITE.phoneHref} class="font-serif text-3xl text-navy no-underline hover:text-copper-600">{SITE.phone}</a>
+      <p class="text-sm text-slate">{SITE.hours} · Rockville &amp; Baltimore</p>
+    </div>
+  </div>
+</section>
