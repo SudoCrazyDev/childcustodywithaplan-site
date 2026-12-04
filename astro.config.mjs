@@ -1,24 +1,28 @@
+// Type-checking off: vite plugin types differ between @tailwindcss/vite and astro (harmless at runtime).
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  integrations: [tailwind()],
-  output: 'static',
   site: 'https://childcustodywithaplan.com',
-
-  // Compress build output
+  // Keep the existing URL shape (/child-custody, no trailing slash) so indexed URLs keep their rankings.
+  trailingSlash: 'never',
+  build: { format: 'file', inlineStylesheets: 'auto' },
   compressHTML: true,
-
-  build: {
-    assets: '_assets',
-  },
-
-  vite: {
-    build: {
-      // Raise the chunk-size warning threshold (avoids false alarms from Tailwind)
-      chunkSizeWarningLimit: 600,
-    },
-    // Vite-level asset compression
-    assetsInlineLimit: 4096,
-  },
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404') && !page.includes('/thank-you'),
+      serialize(item) {
+        // Strip trailing slash to match canonical URLs.
+        item.url = item.url.replace(/(?<!\.com)\/$/, '');
+        const path = new URL(item.url).pathname;
+        item.changefreq = 'monthly';
+        item.priority = path === '/' ? 1.0 : path.startsWith('/child-custody') ? 0.9 : 0.7;
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
+    }),
+  ],
+  vite: { plugins: [tailwindcss()] },
 });

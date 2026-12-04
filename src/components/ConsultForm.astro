@@ -1,0 +1,71 @@
+---
+import { MATTER_TYPES, SITE } from '../data/site';
+interface Props { submitLabel?: string; id?: string }
+const { submitLabel = 'Request My Consultation', id = 'consult-form' } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<form id={id} class="consult-form grid gap-5 sm:grid-cols-2" method="post" action={endpoint || undefined} data-endpoint={endpoint} data-email={SITE.email} novalidate>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <label class="block"><span class="label">First name *</span><input class="field" name="first_name" autocomplete="given-name" required /></label>
+  <label class="block"><span class="label">Last name *</span><input class="field" name="last_name" autocomplete="family-name" required /></label>
+  <label class="block"><span class="label">Email *</span><input class="field" type="email" name="email" autocomplete="email" required /></label>
+  <label class="block"><span class="label">Phone *</span><input class="field" type="tel" name="phone" autocomplete="tel" required /></label>
+  <label class="block"><span class="label">Type of matter *</span>
+    <select class="field" name="matter" required>
+      <option value="">Select…</option>
+      {MATTER_TYPES.map((m) => <option>{m}</option>)}
+    </select>
+  </label>
+  <label class="block"><span class="label">Preferred office</span>
+    <select class="field" name="office">
+      <option>No preference</option>
+      <option>Rockville, MD (Montgomery County)</option>
+      <option>Baltimore, MD</option>
+      <option>Virtual / Phone</option>
+    </select>
+  </label>
+  <label class="block sm:col-span-2"><span class="label">Briefly describe your situation</span>
+    <textarea class="field min-h-[130px]" name="message" rows="5"></textarea>
+  </label>
+  <p class="text-[13px] leading-relaxed text-slate sm:col-span-2">
+    Submitting this form does not create an attorney-client relationship. Please do not include highly sensitive or confidential information. We respond within one business day.
+  </p>
+  <div class="sm:col-span-2">
+    <button type="submit" class="btn-primary w-full sm:w-auto">{submitLabel}</button>
+    <p class="form-status mt-3 text-sm font-semibold text-navy" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.consult-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form-status')!;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return;
+      const endpoint = form.dataset.endpoint;
+      (window as any).gtag?.('event', 'generate_lead', { form_id: form.id, matter: data.get('matter') });
+
+      if (endpoint) {
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          window.location.href = '/thank-you';
+        } catch {
+          status.textContent = 'Something went wrong. Please call us at (240) 326-7712.';
+        }
+        return;
+      }
+      // No endpoint configured: hand off to the visitor's email app.
+      const body = [...data.entries()].filter(([k]) => k !== '_gotcha').map(([k, v]) => `${k.replace('_', ' ')}: ${v}`).join('\n');
+      const subject = `Consultation request — ${data.get('matter')}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = 'Your email app should open with your request. If not, call (240) 326-7712.';
+    });
+  });
+</script>

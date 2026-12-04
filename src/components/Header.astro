@@ -1,256 +1,62 @@
 ---
-const navLinks = [
-  { label: 'Home', href: '/' },
-  {
-    label: 'About',
-    href: '/about',
-    children: [
-      { label: 'About the Firm', href: '/about' },
-      { label: 'Our Attorneys', href: '/attorneys' },
-    ],
-  },
-  {
-    label: 'Services',
-    href: '/services',
-    children: [
-      { label: 'All Services', href: '/services' },
-      { label: 'Divorce', href: '/divorce' },
-      { label: 'Asset Division', href: '/asset-division' },
-      { label: 'Divorces Involving Businesses', href: '/divorces-involving-businesses' },
-      { label: 'Divorce Lawyer for Professionals', href: '/divorce-lawyer-for-professionals' },
-      { label: 'High Net Worth Divorce', href: '/high-net-worth-divorce' },
-      { label: 'Spousal Support', href: '/spousal-support' },
-      { label: 'Child Custody', href: '/child-custody' },
-      { label: 'Child Custody Modification', href: '/child-custody-modification' },
-    ],
-  },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
-];
-
-const currentPath = Astro.url.pathname;
+import Logo from './Logo.astro';
+import { NAV, SITE } from '../data/site';
+import { SERVICES } from '../data/services';
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const isActive = (href: string) => (href === '/' ? current === '/' : current === href || (href === '/services' && SERVICES.some((s) => `/${s.slug}` === current && s.slug !== 'child-custody')));
 ---
+<div class="bg-navy text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-white">
+  <a href={SITE.phoneHref} class="block px-4 py-2 no-underline hover:text-copper-300">
+    Call {SITE.phone} to schedule a consultation
+  </a>
+</div>
+<header class="sticky top-0 z-50 border-b border-navy/10 bg-sand/95 backdrop-blur supports-[backdrop-filter]:bg-sand/85">
+  <div class="container-x flex items-center justify-between gap-6 py-3">
+    <Logo />
 
-<header class="w-full z-50 bg-white shadow-sm">
-  <!-- Top bar -->
-  <div class="bg-teal text-white text-sm py-2">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-0">
-      <div class="flex items-center gap-6">
-        <a href="tel:+12403267712" class="flex items-center gap-1.5 hover:text-gold transition-colors">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-          </svg>
-          (240) 326-7712
-        </a>
-        <span class="hidden sm:inline text-teal-300">|</span>
-        <span class="hidden sm:flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-          </svg>
-          Mon–Fri 9AM–9PM
-        </span>
-      </div>
-      <a href="/contact" class="bg-gold hover:bg-gold-600 text-white px-4 py-1 text-xs font-semibold uppercase tracking-wider transition-colors rounded-sm">
-        Contact Us
-      </a>
-    </div>
-  </div>
+    <nav aria-label="Primary" class="hidden items-center gap-1 whitespace-nowrap xl:flex">
+      {NAV.map((item) =>
+        item.href === '/services' ? (
+          <div class="group relative">
+            <a href={item.href} class:list={['flex items-center gap-1 px-3 py-2 text-[15px] font-semibold no-underline transition-colors hover:text-copper-600', isActive(item.href) ? 'text-copper-600' : 'text-navy']} aria-haspopup="true">
+              {item.label}
+              <svg class="h-3 w-3" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" /></svg>
+            </a>
+            <div class="invisible absolute left-1/2 top-full w-72 -translate-x-1/2 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <ul class="rounded-[2px] border border-navy/10 bg-white py-2 shadow-xl">
+                {SERVICES.map((s) => (
+                  <li><a href={`/${s.slug}`} class="block px-5 py-2 text-[15px] text-ink no-underline hover:bg-blush hover:text-navy">{s.name}</a></li>
+                ))}
+                <li class="mt-1 border-t border-navy/10 pt-1"><a href="/services" class="block px-5 py-2 text-[13px] font-semibold uppercase tracking-wider text-copper-600 no-underline hover:bg-blush">All practice areas →</a></li>
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <a href={item.href} class:list={['px-3 py-2 text-[15px] font-semibold no-underline transition-colors hover:text-copper-600', isActive(item.href) ? 'text-copper-600' : 'text-navy']} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+        ),
+      )}
+      <a href="/free-consultation" class="btn-primary ml-3 !px-5 !py-3">Free Consultation</a>
+    </nav>
 
-  <!-- Main nav -->
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-20">
-    <!-- Logo — eager + explicit dimensions (above the fold on every page) -->
-    <a href="/" class="flex items-center">
-      <img
-        src="/images/logo.png"
-        alt="Child Custody with a Plan — Maryland Family Law Attorneys"
-        width="200"
-        height="48"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-        class="h-12 w-auto"
-        sizes="200px"
-      />
-    </a>
-
-    <!-- Desktop Nav -->
-    <ul class="hidden lg:flex items-center gap-1">
-      {navLinks.map((link) => (
-        <li class="relative group">
-          <a
-            href={link.href}
-            class={
-              'flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors rounded-sm ' +
-              ((currentPath === link.href || (currentPath.startsWith(link.href + '/') && link.href !== '/'))
-                ? 'text-teal font-semibold'
-                : 'text-gray-700 hover:text-teal')
-            }
-          >
-            {link.label}
-            {link.children && (
-              <svg class="w-3.5 h-3.5 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            )}
-          </a>
-          {link.children && (
-            <ul class="absolute top-full left-0 w-64 bg-white shadow-xl border-t-2 border-gold opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-              {link.children.map((child) => (
-                <li>
-                  <a
-                    href={child.href}
-                    class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-teal-50 hover:text-teal transition-colors border-b border-gray-100 last:border-0"
-                  >
-                    {child.label}
-                  </a>
-                </li>
-              ))}
+    <details class="group xl:hidden">
+      <summary class="flex cursor-pointer list-none items-center gap-2 rounded-[2px] border border-navy/20 px-3 py-2 text-sm font-semibold uppercase tracking-wider text-navy [&::-webkit-details-marker]:hidden">
+        <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" /></svg>
+      </summary>
+      <nav aria-label="Mobile" class="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-navy/10 bg-sand shadow-xl">
+        <ul class="container-x divide-y divide-navy/10 py-2">
+          {NAV.map((item) => (
+            <li><a href={item.href} class="block py-3 font-serif text-xl text-navy no-underline">{item.label}</a></li>
+          ))}
+          <li class="py-3">
+            <p class="eyebrow mb-2">Practice areas</p>
+            <ul class="grid grid-cols-1 gap-1 sm:grid-cols-2">
+              {SERVICES.map((s) => <li><a href={`/${s.slug}`} class="block py-1.5 text-[15px] text-ink no-underline">{s.name}</a></li>)}
             </ul>
-          )}
-        </li>
-      ))}
-    </ul>
-
-    <div class="hidden lg:flex items-center gap-3">
-      <a href="/contact" class="btn-primary text-xs">Contact Us</a>
-    </div>
-
-    <!-- Mobile hamburger -->
-    <!--
-      aria-expanded is toggled by JS below.
-      The three bars animate via CSS transform (no layout triggers).
-    -->
-    <button
-      id="mobile-menu-btn"
-      class="lg:hidden flex flex-col gap-1.5 p-2"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <span class="mobile-bar block w-6 h-0.5 bg-teal" id="bar1" aria-hidden="true"></span>
-      <span class="mobile-bar block w-6 h-0.5 bg-teal" id="bar2" aria-hidden="true"></span>
-      <span class="mobile-bar block w-6 h-0.5 bg-teal" id="bar3" aria-hidden="true"></span>
-    </button>
-  </nav>
-
-  <!--
-    Mobile menu — transition controlled entirely by CSS via the `.is-open` class.
-    JS only adds/removes the class; it never reads layout properties (offsetHeight,
-    offsetWidth, getBoundingClientRect, scrollTop) after mutating the DOM,
-    so there is zero forced reflow.
-
-    Animation uses max-height + opacity (GPU-composited opacity is cheap;
-    max-height is an overflow clip — no layout recalculation of other elements).
-  -->
-  <div
-    id="mobile-menu"
-    role="region"
-    aria-label="Mobile navigation"
-    class="lg:hidden border-t border-gray-200 bg-white"
-  >
-    <ul class="py-2">
-      {navLinks.map((link) => (
-        <li>
-          <a href={link.href} class="block px-6 py-3 text-gray-700 hover:text-teal hover:bg-teal-50 font-medium transition-colors">
-            {link.label}
-          </a>
-          {link.children && (
-            <ul class="bg-gray-50 border-l-4 border-gold ml-6">
-              {link.children.map((child) => (
-                <li>
-                  <a href={child.href} class="block px-4 py-2.5 text-sm text-gray-600 hover:text-teal transition-colors">
-                    {child.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
-      <li class="px-6 py-3">
-        <a href="/contact" class="btn-primary block text-center text-xs">Contact Us</a>
-      </li>
-    </ul>
+          </li>
+          <li class="py-4"><a href="/free-consultation" class="btn-primary w-full">Free Consultation</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
-
-<style>
-  /*
-   * ── Hamburger bar animations ─────────────────────────────────────────────
-   * Transform-only transitions: no layout-triggering properties.
-   * `will-change: transform` promotes each bar to its own compositor layer,
-   * ensuring the animation runs entirely on the GPU.
-   */
-  .mobile-bar {
-    display: block;
-    width: 1.5rem;   /* 24px */
-    height: 2px;
-    background-color: #0D6E6E;
-    border-radius: 2px;
-    transition: transform 0.25s ease, opacity 0.2s ease;
-    will-change: transform;
-    transform-origin: center;
-  }
-
-  /* When the button carries [aria-expanded="true"], animate to × */
-  [aria-expanded="true"] #bar1 {
-    transform: translateY(8px) rotate(45deg);
-  }
-  [aria-expanded="true"] #bar2 {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  [aria-expanded="true"] #bar3 {
-    transform: translateY(-8px) rotate(-45deg);
-  }
-</style>
-
-<script>
-  /*
-   * Mobile menu toggle — zero-reflow implementation.
-   *
-   * KEY PRINCIPLE: Never read layout properties (offsetWidth, offsetHeight,
-   * getBoundingClientRect, scrollTop, clientWidth, etc.) AFTER mutating the
-   * DOM.  All DOM reads are batched before any writes.
-   *
-   * The animation is driven entirely by CSS transitions on .is-open (defined
-   * in BaseLayout's <style>).  JS only flips the class and aria-expanded; it
-   * never queries computed layout.
-   */
-  (function () {
-    const btn  = document.getElementById('mobile-menu-btn') as HTMLButtonElement | null;
-    const menu = document.getElementById('mobile-menu') as HTMLElement | null;
-
-    if (!btn || !menu) return;
-
-    btn.addEventListener('click', function () {
-      // ── Batch reads BEFORE any writes ──────────────────────────────────
-      const isOpen = this.getAttribute('aria-expanded') === 'true';
-
-      // ── All writes happen together, after reads ─────────────────────────
-      if (isOpen) {
-        this.setAttribute('aria-expanded', 'false');
-        this.setAttribute('aria-label', 'Open menu');
-        menu.classList.remove('is-open');
-      } else {
-        this.setAttribute('aria-expanded', 'true');
-        this.setAttribute('aria-label', 'Close menu');
-        menu.classList.add('is-open');
-      }
-    });
-
-    // Close menu when a nav link is tapped (improves mobile UX)
-    menu.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        // Read first
-        const stillOpen = btn.getAttribute('aria-expanded') === 'true';
-        // Then write
-        if (stillOpen) {
-          btn.setAttribute('aria-expanded', 'false');
-          btn.setAttribute('aria-label', 'Open menu');
-          menu.classList.remove('is-open');
-        }
-      });
-    });
-  })();
-</script>

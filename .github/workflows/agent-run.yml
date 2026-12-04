@@ -1,0 +1,131 @@
+# Reusable: run one Claude agent job, gate its changes, publish if they pass.
+#
+# Flow: agent edits files -> path allowlist -> npm run verify (types, build, compliance gate)
+#   pass -> commit to main -> deploy
+#   fail -> push to agent/<job>-<run> branch and open an issue for a human
+#
+# Kill switch: set repository variable AGENTS_ENABLED to anything other than "true".
+name: agent-run
+
+on:
+  workflow_call:
+    inputs:
+      job:
+        description: Agent job name (matches .github/agents/<job>.md)
+        required: true
+        type: string
+      allowed_paths:
+        description: Space-separated path prefixes the agent may change
+        required: true
+        type: string
+      max_turns:
+        type: number
+        default: 80
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: site-agents
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: vars.AGENTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run agent
+        id: agent
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Run `date -u +%F` first: that is today's date for pubDate/updatedDate.
+            Read .github/agents/${{ inputs.job }}.md and do that job.
+            Do not run git commands; the workflow commits your changes.
+          claude_args: >-
+            --model claude-opus-5-5
+            --max-turns ${{ inputs.max_turns }}
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npm run verify),Bash(npm run check:content),Bash(npm run build),Bash(date:*),Bash(ls:*),Bash(cat:*)"
+
+      - name: Check changed paths
+        id: paths
+        run: |
+          git add -A
+          changed=$(git diff --cached --name-only)
+          if [ -z "$changed" ]; then echo "none=true" >> "$GITHUB_OUTPUT"; echo "No changes."; exit 0; fi
+          echo "$changed"
+          bad=""
+          for f in $changed; do
+            ok=no
+            for p in ${{ inputs.allowed_paths }}; do
+              case "$f" in "$p"*) ok=yes;; esac
+            done
+            [ "$ok" = yes ] || bad="$bad $f"
+          done
+          if [ -n "$bad" ]; then echo "::error::Agent changed files outside its allowlist:$bad"; echo "reason=Files outside allowlist:$bad" >> "$GITHUB_OUTPUT"; exit 1; fi
+
+      - name: Verify (types, build, compliance gate)
+        if: steps.paths.outputs.none != 'true'
+        id: verify
+        shell: bash
+        run: set -o pipefail; npm run verify 2>&1 | tee verify.log
+
+      - name: Publish to main
+        id: publish
+        if: steps.paths.outputs.none != 'true'
+        run: |
+          git config user.name "site-agent[bot]"
+          git config user.email "site-agent@users.noreply.github.com"
+          git commit -m "agent(${{ inputs.job }}): automated update, run ${{ github.run_id }}"
+          git push origin HEAD:main
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      - name: Quarantine failed run
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="agent/${{ inputs.job }}-${{ github.run_id }}"
+          git config user.name "site-agent[bot]"
+          git config user.email "site-agent@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "agent(${{ inputs.job }}): rejected by publish gate" || true
+          git push origin "$branch" || true
+          body="The ${{ inputs.job }} agent's changes were blocked and NOT published.
+          Branch: \`$branch\`
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ${{ steps.paths.outputs.reason }}
+
+          Last lines of the gate:
+          \`\`\`
+          $(tail -40 verify.log 2>/dev/null)
+          \`\`\`"
+          gh issue create --title "Agent ${{ inputs.job }} blocked by publish gate" --body "$body" --label agent-blocked || gh issue create --title "Agent ${{ inputs.job }} blocked by publish gate" --body "$body"
+
+  deploy:
+    needs: run
+    if: needs.run.outputs.published == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

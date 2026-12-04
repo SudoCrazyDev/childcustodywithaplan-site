@@ -1,38 +1,25 @@
 # ─────────────────────────────────────────────
-# Stage 1 — Build & optimise
+# Stage 1: build and run the publish gate
 # ─────────────────────────────────────────────
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 
-# sharp needs these native libs on Alpine
-RUN apk add --no-cache \
-    python3 \
-    make \
-    g++ \
-    vips-dev \
-    libc6-compat
+# sharp needs these on Alpine
+RUN apk add --no-cache libc6-compat vips-dev
 
 WORKDIR /app
-
-# Install deps first (layer-cached unless package files change)
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
-# Copy source and build
 COPY . .
-
-# astro build + node optimize-images.js (run automatically via the build script)
-RUN npm run build
+# Type check, build, and the content/compliance gate. A failing gate fails the image build.
+RUN npm run verify
 
 # ─────────────────────────────────────────────
-# Stage 2 — Serve with nginx
+# Stage 2: serve with nginx
 # ─────────────────────────────────────────────
 FROM nginx:alpine
-
-# Copy the already-optimised static site
 COPY --from=build /app/dist /usr/share/nginx/html
-
-# Nginx config with gzip + long-lived cache headers
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-
 EXPOSE 80
+HEALTHCHECK CMD wget -qO- http://127.0.0.1/ >/dev/null || exit 1
 CMD ["nginx", "-g", "daemon off;"]

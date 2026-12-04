@@ -1,0 +1,18 @@
+---
+import { OFFICES, SITE } from '../data/site';
+---
+<div class="grid gap-6 md:grid-cols-2">
+  {OFFICES.map((o) => (
+    <div class="card flex flex-col">
+      <p class="eyebrow">{o.region}</p>
+      <h3 class="mt-2 text-2xl">{o.name}</h3>
+      <address class="mt-4 not-italic text-ink/80">{o.street}<br />{o.city}, {o.state} {o.zip}</address>
+      <p class="mt-3"><a href={SITE.phoneHref} class="font-semibold text-navy no-underline hover:text-copper-600">{o.phone}</a></p>
+      <p class="text-sm text-slate">{SITE.hours}</p>
+      <div class="mt-6 flex flex-wrap gap-3 pt-2">
+        <a href="/free-consultation" class="btn-navy !py-3 !text-xs">Schedule visit</a>
+        <a href={o.maps} target="_blank" rel="noopener" class="btn-ghost !py-3 !text-xs">Get directions</a>
+      </div>
+    </div>
+  ))}
+</div>
