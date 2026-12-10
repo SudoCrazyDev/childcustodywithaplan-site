@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent marketing agency plan</title>
+<meta name="claude:search" content="A detailed plan for running SEO, AEO and GEO marketing for a Maryland child custody law firm website with scheduled AI agents. It shows an operating-loop diagram, a roster of thirteen agents with approval levels, a weekly schedule, a topic-cluster map, an AI-visibility loop, an entity map with Google profiles shared with the parent site, and a 90-day Gantt roadmap. Navy and copper brand colours, serif headings, read like a strategy document.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE work: a strategy document for a law firm, calm and exact
+   IDEA the firm's own operations binder: one wiring diagram up front, then tabbed sections
+   PICTURE the agency operating loop: signals, measure, plan, three approval lanes, feedback
+   COLOUR the site's brand: navy #151a6c dominant, copper #be7b3c support, plum for off-site work
+   TYPE Newsreader display + Open Sans text (the site's own pair)
+   LAYOUT navy title band with figures, full-width diagram under it; on phone the diagram scrolls sideways */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1030);--ink:light-dark(#151a3a,#eceefd);--mut:light-dark(#585d78,#a9adcc);
+--panel:light-dark(#f7f5f1,#161a42);--line:light-dark(#dcd8d0,#2d3268);
+--a:light-dark(#151a6c,#a3aaff);--b:light-dark(#a8662a,#e3a66c);--c:light-dark(#9b2f4a,#e88ea4);
+--ta:light-dark(#e7e9f8,#1e2363);--tb:light-dark(#f7ece1,#3b2b1c);--tc:light-dark(#f6e4e9,#3b1d28);
+--band:light-dark(#151a6c,#070923);--bandink:#fffdfa;--cop:#d9965a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Open Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:650;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+h3{font-size:21px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--a)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.top p{color:#dfe1f5;font-size:17px}
+.ask{border-left:3px solid var(--cop);padding:4px 0 4px 14px;margin-top:16px;color:#fffdfa}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.figs b{display:block;font:650 clamp(34px,4vw,46px)/1 Newsreader,Georgia,serif;color:var(--cop)}
+.figs span{font-size:14px;color:#d4d7f0}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--a)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.scroll{overflow-x:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;max-width:90ch}
+.dg{display:block;width:100%;height:auto;color:var(--mut)}
+.dgw{min-width:760px}
+.dg text{font:13px 'Open Sans',sans-serif;fill:var(--ink)}
+.dg .s{font-size:12px;fill:var(--mut)}
+.dg .h{font-weight:700}
+.dg .cap{font-size:12px;fill:var(--mut);font-weight:600}
+.dg .n{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.dg .na{fill:var(--ta);stroke:var(--a);stroke-width:1.4}
+.dg .nb{fill:var(--tb);stroke:var(--b);stroke-width:1.4}
+.dg .nc{fill:var(--tc);stroke:var(--c);stroke-width:1.4}
+.dg .ln{stroke:currentColor;stroke-width:1.5;fill:none}
+.dg .lf{stroke:var(--c);stroke-width:1.5;fill:none;stroke-dasharray:6 5}
+.dg .file{fill:var(--bg);stroke:var(--line)}
+.dg .hub{fill:var(--a)}.dg .hubt{fill:#fffdfa;font-weight:700}
+.dg .ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 6}
+.dg .tri{fill:var(--a)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.lead{font-size:17px}
+#geo .grid2,#seo .grid2{grid-template-columns:minmax(0,1fr)}
+#geo figure svg,#seo figure svg{max-width:960px;margin:0 auto}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.lv div{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel)}
+.lv h3{font-size:19px;margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.A{background:var(--ta);color:var(--a)}.B{background:var(--tb);color:var(--b)}.C{background:var(--tc);color:var(--c)}.G{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.alt{background:var(--panel)}
+.alt .lv div,.alt .card{background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h3{font-size:20px}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap}
+.card p{font-size:15px;margin:0}
+.card dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 10px;margin:4px 0 0;font-size:14px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+code{font-size:.9em;overflow-wrap:anywhere;background:color-mix(in srgb,var(--line) 45%,transparent);padding:1px 4px;border-radius:4px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:18px}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px;min-height:220px;background:var(--bg)}
+.day h3{font-size:17px;margin-bottom:8px}
+.ev{border-radius:8px;padding:7px 8px;margin-bottom:6px;font-size:13px;line-height:1.35}
+.ev b{display:block;white-space:nowrap;font-size:12px}
+.ev.A{border-left:3px solid var(--a)}.ev.B{border-left:3px solid var(--b)}.ev.C{border-left:3px solid var(--c)}.ev.H{background:var(--ink);color:var(--bg)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;align-items:center}
+.gantt{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(13,minmax(34px,1fr));min-width:760px;font-size:14px;border-top:1px solid var(--line)}
+.gantt>div{border-bottom:1px solid var(--line);padding:7px 4px;min-height:38px;display:flex;align-items:center}
+.gantt .wk{font-size:12px;color:var(--mut);justify-content:center}
+.gantt .bar{border-radius:6px;margin:6px 2px;padding:0 8px;font-size:12px;font-weight:700;min-height:24px;border-bottom:0}
+.gantt .ph{grid-column:1/-1;font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:650;padding-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+.files li{margin-bottom:6px}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.top .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.lv{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none;max-width:45%}}
+@media(prefers-reduced-motion:no-preference){.dg .lf{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<div>
+<h1>A self-running marketing agency for childcustodywithaplan.com, with people at the gates</h1>
+<p style="margin-top:16px">Add ten agents to the three already live. Every task comes from Search Console, analytics and AI-citation data. On-site work keeps publishing automatically behind the publish gate. Anything that leaves the site waits for a person to send it.</p>
+<p class="ask"><strong>Decision needed:</strong> approve phase 1 (weeks 1–5): the analytics agent, the AI-visibility agent and an attorney review queue for posts.</p>
+</div>
+<div class="figs">
+<div><b>13</b><span>agents: 3 live today, 10 new</span></div>
+<div><b>3</b><span>approval levels, by risk</span></div>
+<div><b>90</b><span>days to the full roster</span></div>
+<div><b>~75</b><span>minutes of human time a week (estimate)</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#loop">Operating loop</a><a href="#levels">Approval levels</a><a href="#roster">Agent roster</a><a href="#week">Weekly rhythm</a><a href="#seo">SEO</a><a href="#aeo">AEO</a><a href="#geo">GEO</a><a href="#roadmap">90-day roadmap</a><a href="#data">Data and secrets</a><a href="#kpi">Measures</a><a href="#people">People</a><a href="#risk">Risks</a><a href="#phase1">Phase 1 build</a>
+</nav>
+
+<section class="band" id="loop">
+<div class="wrap">
+<h2>One loop: measure on Monday, plan, ship, measure again</h2>
+<p class="lead">Today the three agents (content, audit, refresh) work without seeing results. The new layer adds measurement at the front and a director that turns it into each week's work.</p>
+<figure class="scroll" style="margin-top:18px">
+<svg class="dg dgw" viewBox="0 0 1100 720" role="img" aria-label="Agency operating loop: signals feed the analytics and AI-visibility agents, which write shared state that the director reads. The director assigns work to three approval lanes, and their results feed back into next week's signals.">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="cap" x="40" y="24">Signals</text><text class="cap" x="280" y="24">Measure</text><text class="cap" x="520" y="24">Shared state</text><text class="cap" x="760" y="24">Plan</text>
+<g id="sig"></g>
+<rect class="na" x="280" y="60" width="180" height="120" rx="10"/><text class="h" x="296" y="92">Analytics agent</text><text class="s" x="296" y="114">Mon 06:00</text><text class="s" x="296" y="134">traffic trends, decay,</text><text class="s" x="296" y="152">near-page-1 queries, CTR</text>
+<rect class="na" x="280" y="236" width="180" height="78" rx="10"/><text class="h" x="296" y="266">AI-visibility agent</text><text class="s" x="296" y="288">Mon 06:30, 50 questions</text>
+<path class="ln" d="M220 59L280 90M220 117L280 110M220 175L280 130M220 233L280 150M220 291L280 285" marker-end="url(#m1)"/>
+<rect class="n" x="520" y="60" width="180" height="254" rx="10"/><text class="h" x="536" y="90">.github/agents/state</text>
+<g id="files"></g>
+<path class="ln" d="M460 120H520M460 275H520" marker-end="url(#m1)"/><text class="s" x="490" y="112" text-anchor="middle">writes</text><text class="s" x="490" y="267" text-anchor="middle">writes</text>
+<rect class="na" x="760" y="130" width="200" height="110" rx="10"/><text class="h" x="776" y="162">Director agent</text><text class="s" x="776" y="184">Mon 07:00</text><text class="s" x="776" y="204">reorders topics, picks</text><text class="s" x="776" y="222">refresh targets</text>
+<path class="ln" d="M700 185H760" marker-end="url(#m1)"/><text class="s" x="730" y="177" text-anchor="middle">reads</text>
+<rect class="n" x="990" y="155" width="100" height="60" rx="8"/><text class="s" x="1040" y="181" text-anchor="middle">weekly brief</text><text class="s" x="1040" y="199" text-anchor="middle">(GitHub issue)</text>
+<path class="ln" d="M960 185H990" marker-end="url(#m1)"/>
+<path class="ln" d="M860 240V360M195 360H905"/><text class="s" x="872" y="305">assigns the week's work</text>
+<path class="ln" d="M195 360V398M550 360V398M905 360V398" marker-end="url(#m1)"/>
+<g id="lanes"></g>
+<path class="lf" d="M195 650V688M550 650V688M905 650V688M905 688H18V175H38"/>
+<path d="M32 169L42 175L32 181z" fill="var(--c)"/>
+<text class="s" x="550" y="712" text-anchor="middle">Results show up in next Monday's signals</text>
+</svg>
+<figcaption>Signals flow left to right into shared files in the repo. The director turns them into work for three lanes. Each lane has a different gate before anything goes live, and the dashed line carries results back into next week's signals.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band alt" id="levels">
+<div class="wrap">
+<h2>Three approval levels: the further from the site, the more a person decides</h2>
+<p class="lead">Each agent's output falls into one level. The level sets who checks it, not the agent's name. The existing kill switch, <code>AGENTS_ENABLED</code>, stops all three.</p>
+<div class="lv">
+<div><span class="tag A">Level A</span><h3 style="margin-top:8px">Publishes itself</h3><p>On-site posts, refreshes, technical fixes and data files. They pass the existing path allowlist and <code>npm run verify</code>, then deploy.</p><p><strong>Added for the first 90 days:</strong> new posts ship as <code>draft: true</code>. A weekly pull request lists them for an attorney to approve and sets <code>reviewedBy</code>.</p></div>
+<div><span class="tag B">Level B</span><h3 style="margin-top:8px">Pull request</h3><p>Template and schema changes, new county pages, conversion experiments and the <code>sameAs</code> list. The agent opens a PR with its reasons. A person merges it, then the gate runs as usual.</p><p>These change many pages at once or create URLs that are hard to remove later.</p></div>
+<div><span class="tag C">Level C</span><h3 style="margin-top:8px">Draft only</h3><p>Draft posts for the Google Business Profiles shared with divorcewithaplan.com, review replies, listing corrections, press pitches and social posts. The compliance agent checks each draft, then a person sends it.</p><p>Maryland's attorney advertising rules (Md. Rules 19-307.1 to 19-307.5) and confidentiality rule (19-301.6) apply to all of it.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="roster">
+<div class="wrap">
+<h2>Thirteen agents, each with one job, fixed inputs and a fenced set of files</h2>
+<p class="lead">All of them run in the existing GitHub Actions setup (<code>agent-run.yml</code>), follow <code>.github/agents/RULES.md</code>, and have their own path allowlist and <code>max_turns</code> cap.</p>
+<div class="legend"><span class="tag G">Live today</span><span class="tag A">Level A</span><span class="tag B">Level B</span><span class="tag C">Level C</span></div>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band alt" id="week">
+<div class="wrap">
+<h2>The week: data on Monday morning, people on Friday afternoon</h2>
+<p class="lead">Proposed schedule, in Eastern time. Content goes from one post a week to two. Refresh goes from monthly to weekly, driven by the decay list.</p>
+<div class="week" id="weekgrid"></div>
+<div class="legend"><span class="tag A">Level A</span><span class="tag B">Level B</span><span class="tag C">Level C</span><span class="tag" style="background:var(--ink);color:var(--bg)">Human</span><span>Monthly, on the 3rd: entity and listings audit, monthly report. Every other Wednesday: conversion review.</span></div>
+</div>
+</section>
+
+<section class="band" id="seo">
+<div class="wrap grid2" id="seogrid">
+<div>
+<h2>SEO: topic clusters built around the pages that already rank</h2>
+<p>Keep the current URLs. Build each practice area into a cluster: one pillar page (the existing practice page) and 6 to 10 answer-first posts. Each post links up to its pillar and across to two related posts.</p>
+<p>Start with <strong>child custody</strong> and <strong>custody modification</strong>. The 18 questions in <code>topics.md</code> already cover most of both.</p>
+<p><strong>County pages</strong> (Level B) for Montgomery, Baltimore City, Baltimore County, Prince George's, Howard, Anne Arundel and Frederick. Each needs facts specific to that circuit court: its address, family services and mediation program, local forms and typical scheduling. Without them, Google treats such pages as thin doorway pages. The two offices in Rockville and Baltimore make Montgomery and Baltimore the first two.</p>
+<p><strong>Technical:</strong> the Thursday audit adds Core Web Vitals (LCP, INP, CLS) from the PageSpeed Insights API for the top 10 URLs, schema validation, and a live crawl for errors and redirect chains.</p>
+<p><strong>Sister site:</strong> the director checks divorcewithaplan.com's sitemap before assigning a topic. Divorce topics go there, custody topics here, linked across, so the two sites don't compete for the same search.</p>
+</div>
+<figure class="scroll">
+<svg class="dg" id="cluster" viewBox="0 0 960 480" style="min-width:560px" role="img" aria-label="Topic cluster: the child custody pillar page links to eight answer-first posts and to seven county pages."></svg>
+<figcaption>The custody cluster: eight posts from the backlog around the pillar page, and the county pages it links to.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band alt" id="aeo">
+<div class="wrap grid2">
+<div>
+<h2>AEO: be the paragraph Google and assistants quote</h2>
+<p>Answer engines lift one short, self-contained passage. The site already writes for this: a 40–80 word <code>answer</code>, takeaways, FAQs and <code>speakable</code> markup. The agency adds:</p>
+<ul>
+<li><strong>Question research</strong> each Tuesday: Google's "People also ask" boxes (through a search-results API), Reddit threads, Maryland People's Law Library topics, and Search Console queries that no page answers yet.</li>
+<li><strong>Click-through repair:</strong> pages with high impressions and low click-through get their title and <code>answer</code> rewritten by the refresh agent.</li>
+<li><strong>Near-page-1 queries</strong> (positions 5–20) get a dedicated H2 and FAQ on the page that already ranks for them.</li>
+<li><strong>Tables and steps</strong> where a process exists (filing, mediation, modification), because answer boxes prefer lists and tables.</li>
+<li><strong>Schema stays truthful:</strong> <code>FAQPage</code> only where the questions are visible on the page.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-bottom:10px">What a refreshed answer block looks like</h3>
+<div class="card" style="background:var(--bg)">
+<span class="tag A" style="align-self:flex-start">Example, not live copy</span>
+<p style="font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.25">Can a Maryland child choose which parent to live with?</p>
+<p>Maryland has no age at which a child decides. A judge may consider a mature child's preference as one factor in deciding the child's best interests, along with the others the courts apply. The weight given depends on the child's age, maturity and reasons.</p>
+<p class="s" style="color:var(--mut);font-size:13px">The 40–80 word answer sits above the fold. Every legal statement is verified against a source the agent fetched in that run (RULES.md, rule 2).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="geo">
+<div class="wrap">
+<h2>GEO: measure whether AI assistants cite the firm, then close the gaps</h2>
+<div class="grid2">
+<figure class="scroll">
+<svg class="dg" id="geoloop" viewBox="0 0 900 430" style="min-width:600px" role="img" aria-label="Weekly AI visibility loop in six steps: a fixed question set, asking four assistants, reading Google AI Overviews, logging citations, finding gaps, and publishing answers and fixing listings."></svg>
+<figcaption>The AI-visibility agent runs the same 50 questions every week, so the citation share is comparable over time.</figcaption>
+</figure>
+<div>
+<p>Nobody measures AI visibility today. Rankings don't show it, and assistants cite a different set of sources than the top 10 results.</p>
+<p><strong>The question set:</strong> 50 fixed questions in <code>.github/agents/geo-questions.md</code>. They mix general questions ("how is custody decided in Maryland"), local ones ("custody lawyer Rockville") and process ones ("how to file for custody modification in Baltimore County").</p>
+<p><strong>Each Monday</strong> the agent asks each question through the ChatGPT, Perplexity, Gemini and Claude APIs with web search on, and reads Google AI Overviews through a search-results API. It logs every cited URL to <code>geo-tracking.csv</code>.</p>
+<p><strong>Output:</strong> citation share per assistant, the sources assistants trust for each question, and a gap list the director turns into topics, refreshes or listing fixes.</p>
+<p style="color:var(--mut);font-size:14px">API answers differ from what people see in the consumer apps. Read the numbers as a trend, not an exact count.</p>
+</div>
+</div>
+<div class="grid2" style="margin-top:36px">
+<div>
+<h3 style="margin-bottom:10px">Make the firm one clear entity everywhere</h3>
+<p>Assistants trust what many independent sources agree on. The entity and listings agent keeps the firm's name, address, phone, hours and attorney names identical across every listing. It keeps each listing in the site's <code>sameAs</code> schema, so the site and the listings point at each other.</p>
+<p><strong>Google Business Profile is shared.</strong> The firm's Rockville and Baltimore profiles belong to divorcewithaplan.com, and their website field stays pointed there. This site does not get profiles of its own. Custody reaches the profiles through posts and product entries that link to custody pages, with UTM tags so GA4 can tell those visits apart. This site's schema names divorcewithaplan.com as the parent organization, so Google and assistants treat both sites as one firm.</p>
+<p>It also tracks which sources assistants cite for the firm's questions (court self-help pages, bar directories, local news). The digital PR agent then targets those for quotes and listings.</p>
+<p><code>llms.txt</code> and <code>llms-full.txt</code> already rebuild from site data on each deploy. The agency keeps them accurate simply by keeping the pages accurate.</p>
+</div>
+<figure class="scroll">
+<svg class="dg" id="entity" viewBox="0 0 900 420" style="min-width:600px" role="img" aria-label="Entity map: the firm entity in the centre, linked to the Google profiles it shares with divorcewithaplan.com, directories, the sister site, attorney bios, press mentions and llms.txt."></svg>
+<figcaption>Navy: Google and Microsoft surfaces. Copper: legal directories. Plum: sources the firm controls or earns.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="roadmap">
+<div class="wrap">
+<h2>Roadmap: measurement and safety first, growth second, reach third</h2>
+<p class="lead">Week 1 is the first week after approval. Human tasks are dark bars.</p>
+<div class="scroll" style="margin-top:14px"><div class="gantt" id="gantt"></div></div>
+</div>
+</section>
+
+<section class="band" id="data">
+<div class="wrap">
+<h2>Data access: nine sources, each with its own key</h2>
+<p class="lead">Keys go in GitHub repository secrets. Each job receives only the secrets it needs. The research agents, which read Reddit and other open pages, get no publishing secrets.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Source</th><th>Used by</th><th>How</th><th>Secret</th></tr></thead>
+<tbody id="datarows"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band alt" id="kpi">
+<div class="wrap">
+<h2>Measures: baseline in week 5, targets set from it</h2>
+<p class="lead">No targets until the baseline exists. The director's weekly brief reports each measure against the previous four weeks.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Measure</th><th>Source</th><th>Channel</th><th>Reported</th></tr></thead>
+<tbody id="kpirows"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="people">
+<div class="wrap">
+<h2>People: three roles, about 75 minutes a week</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Role</th><th>Does</th><th>When</th><th>Time (estimate)</th></tr></thead>
+<tbody>
+<tr><td>Reviewing attorney</td><td>Approves posts in the review queue, writes or approves press quotes, approves replies to negative reviews</td><td>Weekly</td><td>45 min</td></tr>
+<tr><td>Marketing owner</td><td>Merges Level B pull requests, sends Level C drafts, reads the weekly brief, owns keys and the kill switch</td><td>Friday 15:00</td><td>30 min</td></tr>
+<tr><td>Office staff</td><td>Asks custody clients for reviews on the shared Google profiles with the approved template. Hours and photos stay with the divorcewithaplan.com team</td><td>As needed</td><td>Varies</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band alt" id="risk">
+<div class="wrap">
+<h2>Risks and the control for each</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Risk</th><th>Control</th></tr></thead>
+<tbody id="riskrows"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="phase1">
+<div class="wrap grid2">
+<div>
+<h2>Phase 1 build: what changes in the repo</h2>
+<p>Everything below goes in one pull request on top of the current agent setup. Nothing changes on the live site except that new posts wait for an attorney.</p>
+<ol class="files">
+<li><code>.github/agents/analytics.md</code> and <code>scripts/fetch-signals.mjs</code>: pull Search Console, Bing, GA4 and Clarity data into <code>state/kpis.json</code> and <code>state/opportunities.json</code>.</li>
+<li><code>.github/agents/geo.md</code>, <code>geo-questions.md</code> (50 questions) and <code>scripts/geo-probe.mjs</code>: write <code>state/geo-tracking.csv</code>.</li>
+<li><code>content.md</code>: set <code>draft: true</code> on new posts. A new <code>review-queue.yml</code> workflow opens a weekly PR listing drafts for the attorney.</li>
+<li><code>agents.yml</code>: two new Monday crons (06:00, 06:30 ET) and their path allowlists (<code>.github/agents/state/</code> only).</li>
+<li><code>README.md</code>: the new secrets and the approval levels.</li>
+</ol>
+</div>
+<div>
+<h3 style="margin-bottom:10px">Before the build can run</h3>
+<ul>
+<li>Verify the site in Google Search Console and Bing Webmaster Tools. Submit <code>/sitemap-index.xml</code>.</li>
+<li>Create a Google Cloud service account. Add it as a restricted user in Search Console and a Viewer in GA4.</li>
+<li>No new Google Business Profiles. Ask whoever owns the Rockville and Baltimore profiles for divorcewithaplan.com to add a Manager for this work, and agree which post slots custody gets. Request Business Profile API access on those profiles (Google reviews requests by hand).</li>
+<li>Create API keys: Bing Webmaster, Clarity, PageSpeed, a search-results API, and the OpenAI, Perplexity and Gemini APIs.</li>
+<li>Agree the 50 questions. The agent drafts them and the attorney edits the list.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band alt"><div class="wrap">Plan for childcustodywithaplan.com, prepared December 2026. Times are Eastern. Time estimates are planning figures, to be checked after the first month.</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const box=(x,y,w,h,cls,lines,center)=>{let s=`<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>`;const n=lines.length,lh=17,y0=y+h/2-(n-1)*lh/2+5;lines.forEach((t,i)=>{s+=`<text ${i?'class="s"':'class="h"'} x="${center?x+w/2:x+14}" y="${y0+i*lh}"${center?' text-anchor="middle"':''}>${t}</text>`});return s};
+
+/* hero: signals, files, lanes */
+$('sig').innerHTML=['Search Console','Bing Webmaster','GA4 + Clarity','Reviews, profiles','AI answers'].map((t,i)=>box(40,36+i*58,180,46,'n',[t])).join('');
+$('files').innerHTML=['kpis.json','opportunities.json','geo-tracking.csv','topics.md','audit-log.md'].map((t,i)=>`<rect class="file" x="536" y="${108+i*38}" width="148" height="28" rx="5"/><text x="548" y="${127+i*38}">${t}</text>`).join('');
+const lanes=[
+ {x:40,c:'na',h:['Level A: publishes itself','content, refresh, technical SEO,','question research'],g:['Publish gate (npm run verify)','+ attorney queue, first 90 days'],d:['childcustodywithaplan.com']},
+ {x:395,c:'nb',h:['Level B: pull request','county pages, schema templates,','conversion experiments'],g:['A person merges, then the gate','Friday queue, 30 min'],d:['childcustodywithaplan.com']},
+ {x:750,c:'nc',h:['Level C: draft only','Google profile, reviews, listings,','press pitches, social'],g:['Compliance agent check','then a person sends it'],d:['Off-site: Google, directories, press']}];
+$('lanes').innerHTML=lanes.map(l=>box(l.x,400,310,80,l.c,l.h)+`<path class="ln" d="M${l.x+155} 480V508" marker-end="url(#m1)"/>`+box(l.x,510,310,60,'n',l.g)+`<path class="ln" d="M${l.x+155} 570V598" marker-end="url(#m1)"/>`+box(l.x,600,310,50,'n',l.d,true)).join('');
+
+/* roster */
+const A=[
+ {n:'Director',live:0,lv:'A',when:'Mon 07:00',does:'Reads the week\'s data and decides the work: reorders the topic backlog, picks three pages to refresh, and posts a weekly brief.',in:'kpis.json, opportunities.json, geo-tracking.csv, audit-log.md, both sites\' sitemaps',out:'topics.md order, state/brief-YYYY-WW.md, a "Weekly brief" GitHub issue',files:'.github/agents/topics.md, .github/agents/state/',kpi:'Share of shipped work tied to a measured gap'},
+ {n:'Analytics',live:0,lv:'A',when:'Mon 06:00',does:'Pulls 28-day data against the prior 28 days. Flags pages losing clicks, queries at positions 5–20, and pages with many impressions but low click-through.',in:'Search Console API, Bing Webmaster API, GA4 Data API, Clarity export',out:'state/kpis.json, state/opportunities.json',files:'.github/agents/state/',kpi:'Data complete every Monday'},
+ {n:'Question research',live:0,lv:'A',when:'Tue 09:00',does:'Finds questions Maryland parents ask that no page answers, and adds them to the backlog with where each was found.',in:'People also ask (search-results API), Reddit, Maryland People\'s Law Library, Search Console queries',out:'New candidates at the bottom of topics.md',files:'.github/agents/topics.md',kpi:'Backlog topics that later rank or get cited'},
+ {n:'Content',live:1,lv:'A',when:'Mon and Thu 09:00',does:'Writes one answer-first post per run from the top of the backlog, following the cluster plan. County pages go out as pull requests (Level B).',in:'topics.md, director brief, primary sources fetched in the run',out:'src/content/blog/*.md as draft: true for the first 90 days',files:'src/content/blog/, .github/agents/topics.md',kpi:'Posts approved, clicks per post after 60 days'},
+ {n:'Refresh',live:1,lv:'A',when:'Wed 09:00 (was monthly)',does:'Takes pages from the decay and low click-through lists instead of simply the oldest. Re-verifies every cited statute and rule, and sharpens the answer and FAQs.',in:'opportunities.json, statute and court sources',out:'Edited posts and services.ts, an audit-log entry',files:'src/content/blog/, src/data/services.ts, audit-log.md',kpi:'Clicks recovered on refreshed pages'},
+ {n:'Technical SEO',live:1,lv:'A',when:'Thu 11:00',does:'Keeps today\'s audit, and adds Core Web Vitals for the top 10 URLs, schema validation and a live crawl for errors and redirect chains. Server config changes go to the log for a person.',in:'dist/, live site, PageSpeed Insights API',out:'Up to 5 fixes, an audit-log entry',files:'src/, public/robots.txt, audit-log.md',kpi:'Core Web Vitals pass rate, zero crawl errors'},
+ {n:'AI visibility',live:0,lv:'A',when:'Mon 06:30',does:'Asks the 50 fixed questions through four assistants\' APIs and reads Google AI Overviews. Logs whether the firm is cited, and who is.',in:'geo-questions.md, OpenAI, Perplexity, Gemini and Claude APIs, search-results API',out:'state/geo-tracking.csv, state/geo-gaps.json',files:'.github/agents/state/',kpi:'Citation share across the 50 questions'},
+ {n:'Entity and listings',live:0,lv:'C',when:'Monthly, 3rd',does:'Checks both offices\' name, address, phone and hours across listings and drafts corrections. Proposes sameAs updates as a pull request (Level B). Drafts custody posts for the shared Google profiles in the slots agreed with divorcewithaplan.com, each linking to a custody page with UTM tags.',in:'Shared Google profiles (run by divorcewithaplan.com), Bing Places, Apple Business Connect, Avvo, Justia, Martindale-Hubbell, Maryland State Bar listing',out:'state/listings.csv, drafts/gbp/',files:'.github/agents/state/, drafts/',kpi:'Listings consistent, visits from Google profile posts (UTM)'},
+ {n:'Reviews',live:0,lv:'C',when:'Daily 08:00',does:'Watches the shared Google profiles for new reviews that mention custody, and drafts replies that never confirm someone was a client and never mention case facts. Hands them to whoever replies for divorcewithaplan.com, so each review gets one reply. Flags negative reviews to the attorney the same day.',in:'Business Profile API on the shared profiles, once Google grants access',out:'drafts/reviews/',files:'drafts/',kpi:'Reply time, review count and rating'},
+ {n:'Digital PR',live:0,lv:'C',when:'Fri 09:00',does:'Finds journalist requests and Maryland family-law resource pages, and drafts pitches. The attorney writes or approves every quote.',in:'Journalist request platforms (for example Qwoted, Featured), local news, cited-source list from AI visibility',out:'drafts/pr/',files:'drafts/',kpi:'Placements and new referring sites'},
+ {n:'Social repurposing',live:0,lv:'C',when:'After each post',does:'Turns each approved post into LinkedIn and Facebook posts and a 45–60 second video script for an attorney to record.',in:'Approved posts',out:'drafts/social/',files:'drafts/',kpi:'Referral visits from social'},
+ {n:'Conversion',live:0,lv:'B',when:'Every other Wed',does:'Reads Clarity heatmaps, rage clicks and the consultation form funnel. Proposes one experiment at a time as a pull request with a hypothesis and how it will be measured.',in:'Clarity, GA4 key events',out:'One pull request per experiment',files:'src/components/, src/pages/',kpi:'Consultation requests per 100 visits'},
+ {n:'Compliance',live:0,lv:'G',when:'Every Level B and C item',does:'Second check on every pull request and draft against the advertising rules (Md. Rules 19-307.1 to 19-307.5), confidentiality (19-301.6) and solicitation. Proposes new patterns for check-content.mjs.',in:'Each draft or pull request diff, RULES.md',out:'Pass, or a block with the reason on the item',files:'Comments only; rule changes go out as a pull request',kpi:'Issues caught before a person sees the item'}];
+const lvName={A:'Level A',B:'Level B',C:'Level C',G:'Gate'};
+$('cards').innerHTML=A.map(a=>`<article class="card"><header><h3>${a.n}</h3><span class="meta">${a.live?'<span class="tag G">Live today</span>':''}<span class="tag ${a.lv}">${lvName[a.lv]}</span></span></header><p>${a.does}</p><dl><dt>When</dt><dd>${a.when}</dd><dt>Reads</dt><dd>${a.in}</dd><dt>Produces</dt><dd>${a.out}</dd><dt>May touch</dt><dd>${a.files}</dd><dt>Judged by</dt><dd>${a.kpi}</dd></dl></article>`).join('');
+
+/* week */
+const W={Mon:[['06:00','Analytics','A'],['06:30','AI visibility','A'],['07:00','Director brief','A'],['08:00','Reviews watch','C'],['09:00','Content post 1','A'],['10:00','Social drafts','C']],
+ Tue:[['08:00','Reviews watch','C'],['09:00','Question research','A']],
+ Wed:[['08:00','Reviews watch','C'],['09:00','Refresh 3 pages','A'],['11:00','Conversion review (biweekly)','B']],
+ Thu:[['08:00','Reviews watch','C'],['09:00','Content post 2','A'],['11:00','Technical SEO audit','A']],
+ Fri:[['08:00','Reviews watch','C'],['09:00','Digital PR drafts','C'],['15:00','Approval queue','H'],['16:00','Attorney review','H']],
+ Sat:[['08:00','Reviews watch','C']],Sun:[['08:00','Reviews watch','C']]};
+$('weekgrid').innerHTML=Object.entries(W).map(([d,e])=>`<div class="day"><h3>${d}</h3>${e.map(([t,n,l])=>`<div class="ev ${l} ${l==='H'?'':l}">${'<b>'+t+'</b>'}${n}</div>`).join('')}</div>`).join('');
+document.querySelectorAll('.ev.A').forEach(e=>e.style.background='var(--ta)');document.querySelectorAll('.ev.B').forEach(e=>e.style.background='var(--tb)');document.querySelectorAll('.ev.C').forEach(e=>e.style.background='var(--tc)');
+
+/* cluster */
+{const cx=330,cy=240,posts=['Best-interest factors','Legal vs physical','Child\'s preference','Moving out of state','Pendente lite orders','Emergency custody','Mediation','Parenting plans'];
+ let s='';const P=posts.map((t,i)=>{const a=(-67.5+45*i)*Math.PI/180;return[cx+200*Math.cos(a),cy+170*Math.sin(a),t]});
+ P.forEach(([x,y])=>s+=`<line class="ln" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`);
+ P.forEach(([x,y],i)=>{const n=P[(i+1)%8];if(i%2===0)s+=`<line class="ln" style="stroke-dasharray:3 4;opacity:.6" x1="${x}" y1="${y}" x2="${n[0]}" y2="${n[1]}"/>`});
+ P.forEach(([x,y,t])=>s+=`<rect class="na" x="${x-80}" y="${y-18}" width="160" height="36" rx="18"/><text x="${x}" y="${y+5}" text-anchor="middle">${t}</text>`);
+ s+=`<circle class="hub" cx="${cx}" cy="${cy}" r="74"/><text class="hubt" x="${cx}" y="${cy-3}" text-anchor="middle">/child-custody</text><text class="hubt" style="font-weight:400;font-size:12px" x="${cx}" y="${cy+16}" text-anchor="middle">pillar page</text>`;
+ s+=`<defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><path class="ln" d="M${cx+74} ${cy}H680" marker-end="url(#m2)"/><path class="ln" d="M690 96V386"/>`;
+ s+=`<text class="cap" x="710" y="62">County pages (Level B)</text>`;
+ ['Montgomery','Baltimore City','Baltimore County','Prince George\'s','Howard','Anne Arundel','Frederick'].forEach((t,i)=>{const y=80+i*48;s+=`<line class="ln" x1="690" y1="${y+17}" x2="710" y2="${y+17}"/><rect class="nb" x="710" y="${y}" width="220" height="34" rx="17"/><text x="726" y="${y+22}">${t}</text>`});
+ $('cluster').innerHTML=s}
+
+/* geo loop */
+{const cx=450,cy=215,rx=320,ry=150,st=[['1. 50 fixed questions','geo-questions.md'],['2. Ask four assistants','ChatGPT, Perplexity, Gemini, Claude'],['3. Read AI Overviews','search-results API'],['4. Log every citation','geo-tracking.csv'],['5. Find the gaps','who is cited instead, and why'],['6. Publish and fix','posts, refreshes, listings']];
+ let s=`<ellipse class="ring" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+ for(let k=0;k<6;k++){const t=(-60+60*k)*Math.PI/180,x=cx+rx*Math.cos(t),y=cy+ry*Math.sin(t),ang=Math.atan2(ry*Math.cos(t),-rx*Math.sin(t))*180/Math.PI;s+=`<path class="tri" d="M-7 -7L8 0L-7 7z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`}
+ st.forEach(([a,b],k)=>{const t=(-90+60*k)*Math.PI/180,x=cx+rx*Math.cos(t),y=cy+ry*Math.sin(t);s+=box(x-110,y-29,220,58,k===3?'na':'n',[a,b],true)});
+ s+=`<text x="${cx}" y="${cy-8}" text-anchor="middle" style="font:650 26px Newsreader,Georgia,serif;fill:var(--a)">Citation share</text><text class="s" x="${cx}" y="${cy+16}" text-anchor="middle">questions where the firm is cited,</text><text class="s" x="${cx}" y="${cy+34}" text-anchor="middle">per assistant, every Monday</text>`;
+ $('geoloop').innerHTML=s}
+
+/* entity */
+{const cx=450,cy=210,N=[['Shared Google profiles','na'],['Bing Places','na'],['Apple Business Connect','na'],['Avvo','nb'],['Justia','nb'],['Martindale-Hubbell','nb'],['Maryland State Bar','nb'],['divorcewithaplan.com','nc'],['Attorney bios (Person)','nc'],['Press quotes','nc'],['llms.txt','nc']];
+ let s='';const P=N.map((n,i)=>{const t=(-90+360/N.length*i)*Math.PI/180;return[cx+340*Math.cos(t),cy+165*Math.sin(t),...n]});
+ P.forEach(([x,y])=>s+=`<line class="ln" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`);
+ P.forEach(([x,y,t,c])=>s+=`<rect class="${c}" x="${x-88}" y="${y-17}" width="176" height="34" rx="17"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font-size:12.5px">${t}</text>`);
+ s+=`<rect class="hub" x="${cx-115}" y="${cy-36}" width="230" height="72" rx="12"/><text class="hubt" x="${cx}" y="${cy-6}" text-anchor="middle">Child Custody with a Plan</text><text class="hubt" style="font-weight:400;font-size:12px" x="${cx}" y="${cy+16}" text-anchor="middle">same name, address, phone</text>`;
+ $('entity').innerHTML=s}
+
+/* gantt */
+{const R=[['Phase 1: measure and make safe (weeks 1–5)'],
+ ['Verify Search Console and Bing, get Manager access to the shared Google profiles',1,2,'H'],['Service account and API keys',1,2,'H'],['Attorney review queue (draft: true)',1,3,'A'],['Analytics agent',2,4,'A'],['AI-visibility agent and 50 questions',2,5,'A'],['Baseline report',5,5,'A'],
+ ['Phase 2: grow (weeks 5–8)'],
+ ['Director agent',5,7,'A'],['Question research agent',5,6,'A'],['Clusters: custody, modification',5,13,'A'],['Review reply drafts',6,8,'C'],['Entity and listings audit',6,9,'C'],
+ ['Phase 3: authority and conversion (weeks 9–13)'],
+ ['Compliance agent',9,11,'B'],['County pages (Montgomery, Baltimore first)',9,13,'B'],['Digital PR drafts',9,13,'C'],['Social repurposing',9,11,'C'],['Conversion experiments',10,13,'B'],['90-day review with the attorney',13,13,'H']];
+ let s='<div class="wk" style="justify-content:flex-start">Work</div>'+Array.from({length:13},(_,i)=>`<div class="wk">W${i+1}</div>`).join('');
+ const bg={A:'background:var(--ta);color:var(--a)',B:'background:var(--tb);color:var(--b)',C:'background:var(--tc);color:var(--c)',H:'background:var(--ink);color:var(--bg)'};
+ R.forEach(r=>{if(r.length===1){s+=`<div class="ph">${r[0]}</div>`;return}
+  const[t,a,b,l]=r;s+=`<div>${t}</div>`;
+  if(a>1)s+=`<div style="grid-column:2/${a+1}"></div>`;
+  s+=`<div class="bar" style="grid-column:${a+1}/${b+2};${bg[l]}">${b-a>=2?({A:'Level A',B:'Level B',C:'Level C',H:'People'})[l]:''}</div>`;
+  if(b<13)s+=`<div style="grid-column:${b+2}/15"></div>`});
+ $('gantt').innerHTML=s}
+
+/* tables */
+const row=(id,rows)=>{const h=[...$(id).closest('table').querySelectorAll('th')].map(t=>t.textContent);$(id).innerHTML=rows.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join('')+'</tr>').join('')};
+row('datarows',[
+ ['Google Search Console','Analytics, director','Search Console API; service account added as a restricted user','<code>GSC_SA_JSON</code>'],
+ ['Google Analytics 4','Analytics, conversion','GA4 Data API; same service account as Viewer','<code>GA4_PROPERTY_ID</code>'],
+ ['Bing Webmaster Tools','Analytics','Webmaster API key','<code>BING_WMT_KEY</code>'],
+ ['Microsoft Clarity','Analytics, conversion','Data Export API (short look-back, so pulled often)','<code>CLARITY_TOKEN</code>'],
+ ['PageSpeed Insights','Technical SEO','PageSpeed API for Core Web Vitals','<code>PSI_KEY</code>'],
+ ['Google results and AI Overviews','AI visibility, question research','A search-results API provider','<code>SERP_API_KEY</code>'],
+ ['ChatGPT, Perplexity, Gemini','AI visibility','Each vendor\'s API with web search on','<code>OPENAI_API_KEY</code>, <code>PERPLEXITY_API_KEY</code>, <code>GEMINI_API_KEY</code>'],
+ ['Claude','Every agent','Already set up','<code>ANTHROPIC_API_KEY</code>'],
+ ['Google Business Profile (shared with divorcewithaplan.com)','Reviews, entity and listings','Business Profile APIs on the existing profiles, as a Manager, after Google approves access','<code>GBP_CREDENTIALS</code>']]);
+row('kpirows',[
+ ['Organic clicks and impressions','Search Console','SEO','Weekly'],
+ ['Queries in the top 10','Search Console','SEO','Weekly'],
+ ['Core Web Vitals pass rate','PageSpeed Insights','SEO','Weekly'],
+ ['Answer boxes and People also ask held','Search-results API','AEO','Weekly'],
+ ['Click-through on refreshed pages','Search Console','AEO','Monthly'],
+ ['Citation share, by assistant','geo-tracking.csv','GEO','Weekly'],
+ ['Listings consistent','listings.csv','GEO','Monthly'],
+ ['Visits and consultation requests from Google profile posts','GA4 (UTM-tagged links)','Local','Monthly'],
+ ['Shared profile calls and direction requests (both sites together)','Business Profile','Local','Monthly'],
+ ['Review count and average rating','Business Profile','Local','Monthly'],
+ ['Consultation form submissions and phone clicks','GA4 key events','Leads','Weekly'],
+ ['Posts approved by an attorney','Review queue','Quality','Weekly']]);
+row('riskrows',[
+ ['A wrong statement of Maryland law goes live','Primary-source rule in RULES.md, the publish gate, attorney review of every post for 90 days, and weekly refresh re-checking cited statutes'],
+ ['An advertising rule is broken (outcome promises, "specialist" claims)','Gate patterns in check-content.mjs, the compliance agent, and a person sending every off-site item'],
+ ['A review reply confirms someone was a client','Reply templates, a rule never to confirm a client relationship or case facts, and attorney approval of replies to negative reviews'],
+ ['County pages read as thin doorway pages','Level B review, and required court-specific facts on each page'],
+ ['Both sites post to and reply on the same Google profiles','One posting calendar for both sites with agreed custody slots, and one person who replies to reviews for both'],
+ ['The two sites compete for the same search','The director checks both sitemaps; divorce topics go to divorcewithaplan.com'],
+ ['Text on a fetched page tries to steer an agent','Research agents write only to topics.md and state files, get no publishing secrets, and treat fetched text as data'],
+ ['An agent breaks the site','Path allowlists, the gate, failed runs quarantined to a branch with an issue, deploy rollback, and the AGENTS_ENABLED kill switch'],
+ ['API costs grow','max_turns caps per job, a monthly cost line in the brief, and no agent able to spend money or buy ads']]);
+}
+</script>
+</body>
+</html>
