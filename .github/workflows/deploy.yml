@@ -7,7 +7,9 @@
 #   EC2_SSH_KEY    private key for that user
 # Repository variables (optional):
 #   CONTAINER_NAME  default ccwap-site
-#   HOST_PORT       port nginx/Cloudflare reaches the container on; default 80
+#   HOST_PORT       port the host's nginx proxies to; default 9001
+#   HOST_BIND       address the port is published on; default 127.0.0.1, so only the
+#                   host's nginx can reach the container. Use 0.0.0.0 to expose it directly.
 name: deploy
 
 on:
@@ -30,7 +32,8 @@ jobs:
     env:
       IMAGE: ccwap-site:${{ github.sha }}
       CONTAINER: ${{ vars.CONTAINER_NAME || 'ccwap-site' }}
-      PORT: ${{ vars.HOST_PORT || '80' }}
+      PORT: ${{ vars.HOST_PORT || '9001' }}
+      BIND: ${{ vars.HOST_BIND || '127.0.0.1' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,12 +58,16 @@ jobs:
           $SSH "set -e
             prev=\$(docker inspect -f '{{.Config.Image}}' $CONTAINER 2>/dev/null || true)
             docker rm -f $CONTAINER >/dev/null 2>&1 || true
-            if ! docker run -d --name $CONTAINER --restart unless-stopped -p $PORT:80 $IMAGE; then
+            if ! docker run -d --name $CONTAINER --restart unless-stopped -p $BIND:$PORT:80 $IMAGE; then
               echo 'New container failed to start; restoring previous image'
-              [ -n \"\$prev\" ] && docker run -d --name $CONTAINER --restart unless-stopped -p $PORT:80 \$prev
+              [ -n \"\$prev\" ] && docker run -d --name $CONTAINER --restart unless-stopped -p $BIND:$PORT:80 \$prev
               exit 1
             fi
-            docker image prune -af --filter 'until=168h' >/dev/null || true"
+            # The host is shared with other apps: remove only this site's old images,
+            # keeping the one now running and the one it replaced (for rollback).
+            docker images '${IMAGE%%:*}' --format '{{.Repository}}:{{.Tag}}' \
+              | grep -vxF -e '$IMAGE' -e \"\${prev:-none}\" \
+              | xargs -r docker rmi >/dev/null 2>&1 || true"
 
       - name: Smoke test
         run: |

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent marketing agency plan</title>
-<meta name="claude:search" content="A detailed plan for running SEO, AEO and GEO marketing for a Maryland child custody law firm website with scheduled AI agents. It shows an operating-loop diagram, a roster of thirteen agents with approval levels, a weekly schedule, a topic-cluster map, an AI-visibility loop, an entity map with Google profiles shared with the parent site, and a 90-day Gantt roadmap. Navy and copper brand colours, serif headings, read like a strategy document.">
+<meta name="claude:search" content="A detailed plan for running SEO, AEO and GEO marketing for a Maryland child custody law firm website with scheduled AI agents. It shows an operating-loop diagram, a roster of thirteen agents with approval levels, a weekly schedule, a topic-cluster map, an AI-visibility loop, an entity map with Google profiles shared with the parent site, and a status dashboard mock-up and a 90-day Gantt roadmap. Navy and copper brand colours, serif headings, read like a strategy document.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
@@ -98,8 +98,22 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:700}
 .files li{margin-bottom:6px}
+.dash{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:20px;overflow:hidden}
+.dash-h{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.dash-h strong{font-family:Newsreader,Georgia,serif;font-size:19px}
+.dash-b{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.dash-b>div{padding:8px 16px 16px}
+.dash-b>div+div{border-left:1px solid var(--line)}
+.dash h3{font-size:17px;margin:10px 0 6px}
+.dash table{font-size:14px}
+.dash tr:last-child td{border-bottom:0}
+.todo{list-style:none;margin:0;padding:0;font-size:14px}
+.todo li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo b{font:650 22px/1 Newsreader,Georgia,serif;min-width:1.2em}
+.idle{color:var(--mut)}
 footer{font-size:14px;color:var(--mut)}
-@media(max-width:900px){.top .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.lv{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}}
+@media(max-width:900px){.top .wrap,.grid2,.dash-b{grid-template-columns:minmax(0,1fr)}.dash-b>div+div{border-left:0;border-top:1px solid var(--line)}.lv{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none;max-width:45%}}
 @media(prefers-reduced-motion:no-preference){.dg .lf{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}}
 </style>
@@ -111,7 +125,7 @@ footer{font-size:14px;color:var(--mut)}
 <div>
 <h1>A self-running marketing agency for childcustodywithaplan.com, with people at the gates</h1>
 <p style="margin-top:16px">Add ten agents to the three already live. Every task comes from Search Console, analytics and AI-citation data. On-site work keeps publishing automatically behind the publish gate. Anything that leaves the site waits for a person to send it.</p>
-<p class="ask"><strong>Decision needed:</strong> approve phase 1 (weeks 1–5): the analytics agent, the AI-visibility agent and an attorney review queue for posts.</p>
+<p class="ask"><strong>Decision needed:</strong> approve phase 1 (weeks 1–5): the analytics agent, the AI-visibility agent, an attorney review queue for posts and a status dashboard.</p>
 </div>
 <div class="figs">
 <div><b>13</b><span>agents: 3 live today, 10 new</span></div>
@@ -123,7 +137,7 @@ footer{font-size:14px;color:var(--mut)}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#loop">Operating loop</a><a href="#levels">Approval levels</a><a href="#roster">Agent roster</a><a href="#week">Weekly rhythm</a><a href="#seo">SEO</a><a href="#aeo">AEO</a><a href="#geo">GEO</a><a href="#roadmap">90-day roadmap</a><a href="#data">Data and secrets</a><a href="#kpi">Measures</a><a href="#people">People</a><a href="#risk">Risks</a><a href="#phase1">Phase 1 build</a>
+<a href="#loop">Operating loop</a><a href="#levels">Approval levels</a><a href="#roster">Agent roster</a><a href="#week">Weekly rhythm</a><a href="#seo">SEO</a><a href="#aeo">AEO</a><a href="#geo">GEO</a><a href="#roadmap">90-day roadmap</a><a href="#data">Data and secrets</a><a href="#kpi">Measures</a><a href="#dash">Dashboard</a><a href="#people">People</a><a href="#risk">Risks</a><a href="#phase1">Phase 1 build</a>
 </nav>
 
 <section class="band" id="loop">
@@ -291,21 +305,75 @@ footer{font-size:14px;color:var(--mut)}
 </div>
 </section>
 
-<section class="band" id="people">
+<section class="band" id="dash">
+<div class="wrap">
+<h2>Dashboard: one page that shows what every agent is doing now</h2>
+<p class="lead">Today the only live view is the GitHub Actions tab. It shows that a run happened, not what it changed or what is waiting on a person. The dashboard answers three questions on one page: what is running now, what did each agent last do, and what needs a person.</p>
+<figure>
+<div class="dash" role="img" aria-label="Mock-up of the agent status dashboard: a table with one row per agent showing its state, last run, what it did and next run, beside a list of items waiting on a person.">
+<div class="dash-h"><strong>Agent status</strong><span><span class="tag A">Example data</span> &nbsp;Agents: on (<code>AGENTS_ENABLED</code>) · updated 09:07 ET</span></div>
+<div class="dash-b">
+<div>
+<h3>Agents</h3>
+<table class="stack">
+<thead><tr><th>Agent</th><th>State</th><th>Last run</th><th>What it did</th><th>Next run</th></tr></thead>
+<tbody id="dashrows"></tbody>
+</table>
+</div>
+<div>
+<h3>Waiting on a person</h3>
+<ul class="todo">
+<li><b>3</b><span>posts in the attorney review queue</span></li>
+<li><b>1</b><span>Level B pull request to merge</span></li>
+<li><b>2</b><span>Level C drafts to send</span></li>
+<li><b>1</b><span>blocked run to look at</span></li>
+</ul>
+</div>
+</div>
+</div>
+<figcaption>Mock-up with example data. Each row links to its run log, commit or issue in GitHub. Agents not yet built appear as they are added.</figcaption>
+</figure>
+<div class="grid2" style="margin-top:28px">
+<div>
+<h3 style="margin-bottom:10px">What it shows</h3>
+<ul>
+<li><strong>Now:</strong> one row per agent with its state (running, done, blocked, idle or switched off), how long it has been running and which step it is on: agent, publish gate or deploy.</li>
+<li><strong>Last run:</strong> when it ran, whether it passed the gate, and what it changed, with a link to the commit and the run log.</li>
+<li><strong>Next run:</strong> read from the schedule in <code>agents.yml</code>.</li>
+<li><strong>Waiting on a person:</strong> the attorney review queue, open Level B pull requests, unsent Level C drafts, and runs blocked by the gate.</li>
+<li><strong>This week:</strong> the director's brief and the work shipped against it, once the director is live in phase 2.</li>
+<li><strong>Trends:</strong> the measures above and citation share, once the week 5 baseline exists.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-bottom:10px">How it works</h3>
+<ul>
+<li><code>scripts/build-status.mjs</code> reads workflow runs, issues and pull requests from the GitHub API, plus the files in <code>.github/agents/state/</code>, and writes one HTML page. It needs no new key: it uses the workflow's built-in token with read access.</li>
+<li>A new <code>status.yml</code> workflow rebuilds the page whenever an agent run starts or ends, and once an hour. A run shows as running a few minutes after it starts.</li>
+<li><strong>Read-only.</strong> The page shows and links. Approving, merging, sending and the kill switch stay in GitHub.</li>
+<li><strong>Private.</strong> It is not part of the public site. It sits behind a sign-in, carries <code>noindex</code>, and stays out of the sitemap and <code>llms.txt</code>.</li>
+<li>It shows steps and results, not an agent's reasoning. The full log for any run is one click away.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="people">
 <div class="wrap">
 <h2>People: three roles, about 75 minutes a week</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Role</th><th>Does</th><th>When</th><th>Time (estimate)</th></tr></thead>
 <tbody>
 <tr><td>Reviewing attorney</td><td>Approves posts in the review queue, writes or approves press quotes, approves replies to negative reviews</td><td>Weekly</td><td>45 min</td></tr>
-<tr><td>Marketing owner</td><td>Merges Level B pull requests, sends Level C drafts, reads the weekly brief, owns keys and the kill switch</td><td>Friday 15:00</td><td>30 min</td></tr>
+<tr><td>Marketing owner</td><td>Merges Level B pull requests, sends Level C drafts, reads the weekly brief, checks the dashboard, owns keys and the kill switch</td><td>Friday 15:00</td><td>30 min</td></tr>
 <tr><td>Office staff</td><td>Asks custody clients for reviews on the shared Google profiles with the approved template. Hours and photos stay with the divorcewithaplan.com team</td><td>As needed</td><td>Varies</td></tr>
 </tbody>
 </table></div>
 </div>
 </section>
 
-<section class="band alt" id="risk">
+<section class="band" id="risk">
 <div class="wrap">
 <h2>Risks and the control for each</h2>
 <div class="scroll"><table class="stack">
@@ -315,7 +383,7 @@ footer{font-size:14px;color:var(--mut)}
 </div>
 </section>
 
-<section class="band" id="phase1">
+<section class="band alt" id="phase1">
 <div class="wrap grid2">
 <div>
 <h2>Phase 1 build: what changes in the repo</h2>
@@ -325,7 +393,8 @@ footer{font-size:14px;color:var(--mut)}
 <li><code>.github/agents/geo.md</code>, <code>geo-questions.md</code> (50 questions) and <code>scripts/geo-probe.mjs</code>: write <code>state/geo-tracking.csv</code>.</li>
 <li><code>content.md</code>: set <code>draft: true</code> on new posts. A new <code>review-queue.yml</code> workflow opens a weekly PR listing drafts for the attorney.</li>
 <li><code>agents.yml</code>: two new Monday crons (06:00, 06:30 ET) and their path allowlists (<code>.github/agents/state/</code> only).</li>
-<li><code>README.md</code>: the new secrets and the approval levels.</li>
+<li><code>scripts/build-status.mjs</code> and <code>status.yml</code>: build the status dashboard after every agent run and once an hour.</li>
+<li><code>README.md</code>: the new secrets, the approval levels and where the dashboard lives.</li>
 </ol>
 </div>
 <div>
@@ -335,13 +404,14 @@ footer{font-size:14px;color:var(--mut)}
 <li>Create a Google Cloud service account. Add it as a restricted user in Search Console and a Viewer in GA4.</li>
 <li>No new Google Business Profiles. Ask whoever owns the Rockville and Baltimore profiles for divorcewithaplan.com to add a Manager for this work, and agree which post slots custody gets. Request Business Profile API access on those profiles (Google reviews requests by hand).</li>
 <li>Create API keys: Bing Webmaster, Clarity, PageSpeed, a search-results API, and the OpenAI, Perplexity and Gemini APIs.</li>
+<li>Agree where the dashboard lives and who can sign in. Recommended: a password-protected address on the existing server. The fallback is a pinned GitHub issue, which anyone with access to the repository can read.</li>
 <li>Agree the 50 questions. The agent drafts them and the attorney edits the list.</li>
 </ul>
 </div>
 </div>
 </section>
 
-<footer class="band alt"><div class="wrap">Plan for childcustodywithaplan.com, prepared December 2026. Times are Eastern. Time estimates are planning figures, to be checked after the first month.</div></footer>
+<footer class="band"><div class="wrap">Plan for childcustodywithaplan.com, prepared December 2026. Times are Eastern. Time estimates are planning figures, to be checked after the first month.</div></footer>
 
 <script>
 {
@@ -416,7 +486,7 @@ document.querySelectorAll('.ev.A').forEach(e=>e.style.background='var(--ta)');do
 
 /* gantt */
 {const R=[['Phase 1: measure and make safe (weeks 1–5)'],
- ['Verify Search Console and Bing, get Manager access to the shared Google profiles',1,2,'H'],['Service account and API keys',1,2,'H'],['Attorney review queue (draft: true)',1,3,'A'],['Analytics agent',2,4,'A'],['AI-visibility agent and 50 questions',2,5,'A'],['Baseline report',5,5,'A'],
+ ['Verify Search Console and Bing, get Manager access to the shared Google profiles',1,2,'H'],['Service account and API keys',1,2,'H'],['Attorney review queue (draft: true)',1,3,'A'],['Analytics agent',2,4,'A'],['Status dashboard',3,4,'A'],['AI-visibility agent and 50 questions',2,5,'A'],['Baseline report',5,5,'A'],
  ['Phase 2: grow (weeks 5–8)'],
  ['Director agent',5,7,'A'],['Question research agent',5,6,'A'],['Clusters: custody, modification',5,13,'A'],['Review reply drafts',6,8,'C'],['Entity and listings audit',6,9,'C'],
  ['Phase 3: authority and conversion (weeks 9–13)'],
@@ -440,7 +510,7 @@ row('datarows',[
  ['PageSpeed Insights','Technical SEO','PageSpeed API for Core Web Vitals','<code>PSI_KEY</code>'],
  ['Google results and AI Overviews','AI visibility, question research','A search-results API provider','<code>SERP_API_KEY</code>'],
  ['ChatGPT, Perplexity, Gemini','AI visibility','Each vendor\'s API with web search on','<code>OPENAI_API_KEY</code>, <code>PERPLEXITY_API_KEY</code>, <code>GEMINI_API_KEY</code>'],
- ['Claude','Every agent','Already set up','<code>ANTHROPIC_API_KEY</code>'],
+ ['Claude','Every agent','Claude Code subscription token from <code>claude setup-token</code>, or a Claude API key','<code>CLAUDE_CODE_OAUTH_TOKEN</code> or <code>ANTHROPIC_API_KEY</code>'],
  ['Google Business Profile (shared with divorcewithaplan.com)','Reviews, entity and listings','Business Profile APIs on the existing profiles, as a Manager, after Google approves access','<code>GBP_CREDENTIALS</code>']]);
 row('kpirows',[
  ['Organic clicks and impressions','Search Console','SEO','Weekly'],
@@ -455,6 +525,12 @@ row('kpirows',[
  ['Review count and average rating','Business Profile','Local','Monthly'],
  ['Consultation form submissions and phone clicks','GA4 key events','Leads','Weekly'],
  ['Posts approved by an attorney','Review queue','Quality','Weekly']]);
+row('dashrows',[
+ ['Content','<span class="tag A">Running</span>','Started 09:00','6 min in, at the publish gate','Thu 09:00'],
+ ['Analytics','<span class="tag G">Done</span>','Mon 06:04','Updated kpis.json, flagged 4 pages','Mon 06:00'],
+ ['AI visibility','<span class="tag G">Done</span>','Mon 06:41','Logged 50 questions to geo-tracking.csv','Mon 06:30'],
+ ['Refresh','<span class="tag C">Blocked</span>','Wed 09:12','Failed the gate; work parked on a branch, issue open','Wed 09:00'],
+ ['Technical SEO','<span class="tag G idle">Idle</span>','Thu 11:08','3 fixes, audit-log entry','Thu 11:00']]);
 row('riskrows',[
  ['A wrong statement of Maryland law goes live','Primary-source rule in RULES.md, the publish gate, attorney review of every post for 90 days, and weekly refresh re-checking cited statutes'],
  ['An advertising rule is broken (outcome promises, "specialist" claims)','Gate patterns in check-content.mjs, the compliance agent, and a person sending every off-site item'],
@@ -464,6 +540,7 @@ row('riskrows',[
  ['The two sites compete for the same search','The director checks both sitemaps; divorce topics go to divorcewithaplan.com'],
  ['Text on a fetched page tries to steer an agent','Research agents write only to topics.md and state files, get no publishing secrets, and treat fetched text as data'],
  ['An agent breaks the site','Path allowlists, the gate, failed runs quarantined to a branch with an issue, deploy rollback, and the AGENTS_ENABLED kill switch'],
+ ['The dashboard exposes drafts or internal data','It is not part of the public site: sign-in required, noindex, out of the sitemap and llms.txt. It is read-only and holds no keys'],
  ['API costs grow','max_turns caps per job, a monthly cost line in the brief, and no agent able to spend money or buy ads']]);
 }
 </script>

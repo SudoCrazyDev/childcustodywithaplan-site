@@ -18,7 +18,7 @@ npm run verify   # type check + build + publish gate
 On every push to `main` (and after each agent publish), `.github/workflows/deploy.yml`:
 
 1. builds the Docker image. The `Dockerfile` runs `npm run verify`, so a failing publish gate stops the deploy;
-2. copies the image to the EC2 host over SSH and replaces the running container (restores the previous image if the new one fails to start);
+2. copies the image to the EC2 host over SSH and replaces the running container (restores the previous image if the new one fails to start). The host is shared with other apps, so cleanup removes only this site's older images;
 3. smoke-tests the live URLs.
 
 `nginx.conf` serves clean URLs (`/child-custody` serves `child-custody.html`), redirects `.html` and trailing slashes, and sets security and cache headers.
@@ -31,9 +31,10 @@ Repository secrets:
 | `EC2_HOST` | public DNS or IP of the instance |
 | `EC2_USER` | SSH user that can run `docker` (e.g. `ubuntu`) |
 | `EC2_SSH_KEY` | private key for that user |
-| `ANTHROPIC_API_KEY` | Claude API key for the agents |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Claude subscription token for the agents, from `claude setup-token` |
+| `ANTHROPIC_API_KEY` | Alternative to the token above: a Claude API key. Set one of the two |
 
-Repository variables: `CONTAINER_NAME` (default `ccwap-site`), `HOST_PORT` (default `80`), and `AGENTS_ENABLED=true` to turn the agents on. Any other `AGENTS_ENABLED` value is the kill switch.
+Repository variables: `CONTAINER_NAME` (default `ccwap-site`), `HOST_PORT` (default `9001`, the port the host's nginx proxies to), `HOST_BIND` (default `127.0.0.1`, so the container is reachable only through that nginx), and `AGENTS_ENABLED=true` to turn the agents on. Any other `AGENTS_ENABLED` value is the kill switch.
 
 ## AI agents
 
