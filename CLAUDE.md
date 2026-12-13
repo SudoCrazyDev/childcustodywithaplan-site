@@ -65,11 +65,29 @@ typed or piped in by a person; do not paste them into chat or files.
 - Legal content rules are enforced by `scripts/check-content.mjs`. Do not loosen a rule
   there to make a post pass.
 
+## Agent dashboard
+
+`docs/agent-dashboard.html` shows what each agent is doing now, its last and next run,
+previous work, blocked runs and the topic backlog. It is one static file that reads this
+repo's public GitHub data from the browser: no server, no keys, read-only. Open the file
+directly, or serve `docs/` (`python3 -m http.server 4322 --directory docs`). `docs/` is
+not part of the built site. GitHub allows 60 anonymous API requests an hour per network,
+which the page budgets for; do not add a token field to it.
+
+It is styled with Tailwind 4's browser build (loaded from jsDelivr) using shadcn/ui's
+tokens and class recipes, written as plain HTML: shadcn's own components need React and a
+build step, which this file deliberately avoids. Every button is a link to GitHub.
+
+It reads agent names and schedules from `agents.yml` and step names from `agent-run.yml`.
+If you rename a step there (`Run agent`, `Check changed paths`, `Publish to main`,
+`Quarantine failed run`), update `readRun()` in the dashboard too.
+
 ## Planned, not built
 
-`docs/marketing-agency-plan.html` proposes ten more agents, an attorney review queue
-(`draft: true` on new posts) and a status dashboard. None of it exists yet. Treat the
-plan as a proposal, not as a description of the repo.
+`docs/marketing-agency-plan.html` proposes ten more agents and an attorney review queue
+(`draft: true` on new posts). None of that exists yet. Treat the plan as a proposal, not
+as a description of the repo. The plan's dashboard section describes a server-built,
+sign-in-protected page; what exists is the simpler browser-only page above.
 
 ## Known gaps
 

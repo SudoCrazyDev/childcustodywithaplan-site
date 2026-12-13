@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Agent dashboard · childcustodywithaplan.com</title>
+<!-- Live status of the site agents. One static file: it reads this repository's public
+     GitHub data (workflow runs, commits, issues, files) from the browser. No server, no keys.
+     Styling: Tailwind CSS 4 (browser build) with shadcn/ui's tokens and component recipes,
+     written as plain HTML because shadcn's own components need React and a build step.
+     Open it from a clone, or serve docs/ with any static server. -->
+<script>
+/* Theme before first paint: the saved choice, else the system setting. */
+(() => { let t = null; try { t = localStorage.getItem('agentdash:theme'); } catch {}
+  if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+/* shadcn tokens, tuned to the site's navy and copper. */
+:root {
+  --background: #f6f6f9; --foreground: #14173a;
+  --card: #ffffff; --card-foreground: #14173a;
+  --muted: #eeeef4; --muted-foreground: #5d6180;
+  --secondary: #ececf4; --secondary-foreground: #23275a;
+  --accent: #ebecf8; --accent-foreground: #151a6c;
+  --primary: #151a6c; --primary-foreground: #fdfdff;
+  --destructive: #b4233c; --border: #e0e0ea; --input: #d3d4e2; --ring: #4a50c4; --brand: #be7b3c;
+}
+.dark {
+  --background: #090b1f; --foreground: #eceefd;
+  --card: #10132e; --card-foreground: #eceefd;
+  --muted: #181c40; --muted-foreground: #a2a6c8;
+  --secondary: #1b1f47; --secondary-foreground: #e3e5fb;
+  --accent: #1e2350; --accent-foreground: #eceefd;
+  --primary: #aab0ff; --primary-foreground: #0c0e2a;
+  --destructive: #f0788d; --border: #232853; --input: #2c3166; --ring: #8a91ff; --brand: #e3a66c;
+}
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); }
+}
+</style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+
+<header class="sticky top-0 z-10 border-b bg-card/85 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
+    <div class="flex min-w-0 items-center gap-3">
+      <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground" id="logo"></span>
+      <div class="min-w-0">
+        <h1 class="truncate text-base font-semibold leading-tight tracking-tight">Agent dashboard</h1>
+        <p class="truncate text-xs text-muted-foreground">childcustodywithaplan.com · <a id="repolink" class="underline-offset-2 hover:underline" href="#" target="_blank" rel="noopener"></a></p>
+      </div>
+    </div>
+    <div class="ml-auto flex flex-wrap items-center gap-2">
+      <span id="switch"></span>
+      <span id="updated" class="hidden text-xs text-muted-foreground tabular-nums sm:inline"></span>
+      <button id="theme" type="button" aria-label="Switch between light and dark"></button>
+      <button id="refresh" type="button"></button>
+    </div>
+  </div>
+</header>
+
+<main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+  <div id="error"></div>
+
+  <section id="stats" class="grid gap-4 grid-cols-2 lg:grid-cols-4" aria-label="Summary"></section>
+
+  <section id="now" aria-label="Running now"></section>
+
+  <section aria-labelledby="h-agents">
+    <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <h2 id="h-agents" class="text-lg font-semibold tracking-tight">Agents</h2>
+        <p class="text-sm text-muted-foreground">One card per agent in <code class="rounded bg-muted px-1 py-0.5 text-xs">agents.yml</code>. New agents appear when they are added there.</p>
+      </div>
+      <span id="agents-actions"></span>
+    </div>
+    <div id="agents" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+  </section>
+
+  <section class="grid gap-6 lg:grid-cols-5">
+    <div id="todo-card" class="lg:col-span-3"></div>
+    <div id="next-card" class="lg:col-span-2"></div>
+  </section>
+
+  <section id="work-card" aria-label="Previous work"></section>
+</main>
+
+<footer class="mx-auto max-w-7xl px-4 pb-10 text-xs leading-relaxed text-muted-foreground sm:px-6">
+  This page reads GitHub's public data for the repository directly from your browser. It holds no keys and changes nothing: every button opens GitHub, where approving, merging, running and the kill switch live.
+  It checks every minute while an agent is running and every five minutes otherwise, and pauses while the tab is hidden. <span id="quota"></span>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const REPO = new URLSearchParams(location.search).get('repo') || 'SudoCrazyDev/childcustodywithaplan-site';
+const BRANCH = 'main';
+const API = 'https://api.github.com/repos/' + REPO;
+const RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/';
+const WEB = 'https://github.com/' + REPO;
+const AGENT_RUNS = 12;          // agent runs shown in "Previous work"
+const ACTIVE_MS = 60e3, IDLE_MS = 300e3;
+
+const $ = id => document.getElementById(id);
+/* All repository text (commit messages, issue titles, file contents) is untrusted:
+   it only ever enters the page as text nodes, never as HTML. */
+const el = (tag, attrs, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v; else if (k === 'on') for (const [e, f] of Object.entries(v)) n.addEventListener(e, f);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return n;
+};
+const fill = (node, ...kids) => { node.replaceChildren(...kids.flat().filter(k => k != null && k !== false)); return node; };
+const cx = (...c) => c.filter(Boolean).join(' ');
+
+/* ---------- icons (Lucide outlines, as shadcn/ui uses) ---------- */
+const ICONS = {
+  bot: [['path', {d: 'M12 8V4H8'}], ['rect', {width: 16, height: 12, x: 4, y: 8, rx: 2}], ['path', {d: 'M2 14h2'}], ['path', {d: 'M20 14h2'}], ['path', {d: 'M15 13v2'}], ['path', {d: 'M9 13v2'}]],
+  refresh: [['path', {d: 'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'}], ['path', {d: 'M21 3v5h-5'}], ['path', {d: 'M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'}], ['path', {d: 'M8 16H3v5'}]],
+  check: [['path', {d: 'M20 6 9 17l-5-5'}]],
+  x: [['path', {d: 'M18 6 6 18'}], ['path', {d: 'm6 6 12 12'}]],
+  minus: [['path', {d: 'M5 12h14'}]],
+  circle: [['circle', {cx: 12, cy: 12, r: 9}]],
+  loader: [['path', {d: 'M21 12a9 9 0 1 1-6.219-8.56'}]],
+  external: [['path', {d: 'M15 3h6v6'}], ['path', {d: 'M10 14 21 3'}], ['path', {d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'}]],
+  clock: [['circle', {cx: 12, cy: 12, r: 10}], ['path', {d: 'M12 6v6l4 2'}]],
+  alert: [['path', {d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'}], ['path', {d: 'M12 9v4'}], ['path', {d: 'M12 17h.01'}]],
+  activity: [['path', {d: 'M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2'}]],
+  inbox: [['path', {d: 'M22 12h-6l-2 3h-4l-2-3H2'}], ['path', {d: 'M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'}]],
+  commit: [['circle', {cx: 12, cy: 12, r: 3}], ['path', {d: 'M3 12h6'}], ['path', {d: 'M15 12h6'}]],
+  sun: [['circle', {cx: 12, cy: 12, r: 4}], ['path', {d: 'M12 2v2'}], ['path', {d: 'M12 20v2'}], ['path', {d: 'm4.93 4.93 1.41 1.41'}], ['path', {d: 'm17.66 17.66 1.41 1.41'}], ['path', {d: 'M2 12h2'}], ['path', {d: 'M20 12h2'}], ['path', {d: 'm6.34 17.66-1.41 1.41'}], ['path', {d: 'm19.07 4.93-1.41 1.41'}]],
+  moon: [['path', {d: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'}]],
+  circlecheck: [['circle', {cx: 12, cy: 12, r: 10}], ['path', {d: 'm9 12 2 2 4-4'}]],
+  play: [['path', {d: 'm6 3 14 9-14 9V3z'}]],
+  chevron: [['path', {d: 'm6 9 6 6 6-6'}]],
+  send: [['path', {d: 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'}], ['path', {d: 'm21.854 2.147-10.94 10.939'}]],
+};
+const NS = 'http://www.w3.org/2000/svg';
+const icon = (name, cls = 'size-4') => {
+  const s = document.createElementNS(NS, 'svg');
+  for (const [k, v] of Object.entries({viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: cx('shrink-0', cls)})) s.setAttribute(k, v);
+  for (const [t, a] of ICONS[name]) { const c = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) c.setAttribute(k, v); s.append(c); }
+  return s;
+};
+
+/* ---------- shadcn/ui recipes ---------- */
+const BTN = 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50';
+const BTN_V = {
+  default: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
+  outline: 'border border-input bg-card shadow-xs hover:bg-accent hover:text-accent-foreground',
+  ghost: 'hover:bg-accent hover:text-accent-foreground',
+  destructive: 'bg-destructive text-white shadow-sm hover:bg-destructive/90 dark:text-background',
+};
+const BTN_S = {default: 'h-9 px-4', sm: 'h-8 px-3 text-xs', icon: 'size-9'};
+const btnClass = (variant = 'default', size = 'default') => cx(BTN, BTN_V[variant], BTN_S[size]);
+/* A link styled as a button: every action on this page opens GitHub. */
+const linkBtn = (href, label, {variant = 'outline', size = 'sm', ico = 'external'} = {}) =>
+  el('a', {href, target: '_blank', rel: 'noopener', class: btnClass(variant, size)}, label, ico ? icon(ico, 'size-3.5') : null);
+const link = (href, text) => el('a', {href, target: '_blank', rel: 'noopener', class: 'font-medium text-primary underline-offset-4 hover:underline'}, text);
+
+const BADGE = 'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-semibold whitespace-nowrap';
+const BADGE_V = {
+  't-run':  'border-transparent bg-indigo-100 text-indigo-800 dark:bg-indigo-400/20 dark:text-indigo-200',
+  't-ok':   'border-transparent bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300',
+  't-warn': 'border-transparent bg-rose-100 text-rose-800 dark:bg-rose-400/15 dark:text-rose-300',
+  't-off':  'border-transparent bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200',
+  't-idle': 'border-transparent bg-secondary text-secondary-foreground',
+  outline:  'text-foreground',
+};
+const badge = (text, v = 't-idle', ico) => el('span', {class: cx(BADGE, BADGE_V[v])}, ico ? icon(ico, cx('size-3', ico === 'loader' && 'animate-spin')) : null, text);
+
+const card = (attrs, ...kids) => el('div', {...attrs, class: cx('rounded-xl border bg-card text-card-foreground shadow-sm', attrs && attrs.class)}, ...kids);
+const cardHeader = (title, desc, action) => el('div', {class: 'flex flex-wrap items-start justify-between gap-3 p-5 pb-3'},
+  el('div', {class: 'min-w-0'}, el('h2', {class: 'text-lg font-semibold leading-tight tracking-tight'}, title), desc ? el('p', {class: 'mt-1 text-sm text-muted-foreground'}, desc) : null), action);
+const empty = (ico, title, text) => el('div', {class: 'flex flex-col items-center gap-2 px-6 py-10 text-center'},
+  el('span', {class: 'flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground'}, icon(ico, 'size-5')),
+  el('p', {class: 'text-sm font-medium'}, title), text ? el('p', {class: 'max-w-sm text-sm text-muted-foreground'}, text) : null);
+const skeleton = cls => el('div', {class: cx('animate-pulse rounded-md bg-muted', cls)});
+
+/* ---------- time ---------- */
+const fmt = new Intl.DateTimeFormat(undefined, {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const fmtT = new Intl.DateTimeFormat(undefined, {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+const when = d => fmt.format(new Date(d));
+const dur = ms => { ms = Math.max(0, ms); const s = Math.round(ms / 1e3), m = Math.floor(s / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  return d ? d + 'd ' + (h % 24) + 'h' : h ? h + 'h ' + (m % 60) + 'm' : m ? m + 'm ' + (s % 60) + 's' : s + 's'; };
+const rel = d => { const ms = new Date(d) - Date.now(); return ms >= 0 ? 'in ' + dur(ms) : dur(-ms) + ' ago'; };
+
+/* ---------- fetch with a small local cache for things that never change ---------- */
+let quota = null, quotaReset = null, calls = 0;
+const cache = {
+  get(k) { try { return JSON.parse(localStorage.getItem('agentdash:' + k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem('agentdash:' + k, JSON.stringify(v)); } catch { /* private mode or full: fine */ } },
+};
+async function api(path) {
+  const r = await fetch(API + path, {headers: {Accept: 'application/vnd.github+json'}});
+  calls++;
+  const rem = r.headers.get('x-ratelimit-remaining'), reset = r.headers.get('x-ratelimit-reset');
+  if (rem != null) { quota = +rem; quotaReset = reset ? new Date(reset * 1e3) : null; }
+  if (!r.ok) {
+    const limited = (r.status === 403 || r.status === 429) && quota === 0;
+    throw Object.assign(new Error(limited ? 'GitHub request limit reached' : 'GitHub answered ' + r.status + ' for ' + path), {limited});
+  }
+  return r.json();
+}
+async function raw(path) {
+  const r = await fetch(RAW + path, {cache: 'no-store'});
+  return r.ok ? r.text() : null;
+}
+
+/* ---------- agents.yml: roster and schedule ---------- */
+function parseAgents(yml) {
+  const agents = [];
+  if (!yml) return agents;
+  const notes = {};
+  for (const m of yml.matchAll(/-\s*cron:\s*'([^']+)'\s*(?:#\s*(.*))?/g)) notes[m[1]] = (m[2] || '').trim();
+  const jobs = yml.split(/^jobs:\s*$/m)[1] || '';
+  const parts = jobs.split(/^ {2}([A-Za-z0-9_-]+):\s*$/m);
+  for (let i = 1; i < parts.length; i += 2) {
+    const body = parts[i + 1] || '';
+    const cron = (body.match(/github\.event\.schedule\s*==\s*'([^']+)'/) || [])[1] || null;
+    agents.push({name: parts[i], cron, note: cron ? notes[cron] || '' : '', paths: (body.match(/allowed_paths:\s*'([^']*)'/) || [])[1] || ''});
+  }
+  return agents;
+}
+/* Next UTC time a five-field cron fires. Handles numbers, lists, ranges, steps and '*'. */
+function cronNext(expr, from = new Date()) {
+  const f = (expr || '').trim().split(/\s+/);
+  if (f.length !== 5) return null;
+  const set = (s, lo, hi) => { const out = new Set();
+    for (const part of s.split(',')) { const [range, step] = part.split('/'); const st = +step || 1;
+      let [a, b] = range === '*' ? [lo, hi] : range.split('-').map(Number); if (b == null) b = step ? hi : a;
+      if (Number.isNaN(a) || Number.isNaN(b)) return null;
+      for (let v = a; v <= b; v += st) out.add(v); }
+    return out; };
+  const [mi, ho, dom, mon, dow] = [set(f[0], 0, 59), set(f[1], 0, 23), set(f[2], 1, 31), set(f[3], 1, 12), set(f[4], 0, 7)];
+  if (!mi || !ho || !dom || !mon || !dow) return null;
+  if (dow.has(7)) dow.add(0);
+  const domAny = f[2] === '*', dowAny = f[4] === '*';
+  const t = new Date(from); t.setUTCSeconds(0, 0); t.setUTCMinutes(t.getUTCMinutes() + 1);
+  for (let i = 0; i < 366 * 24 * 60; i++, t.setUTCMinutes(t.getUTCMinutes() + 1)) {
+    const dOk = domAny && dowAny ? true : domAny ? dow.has(t.getUTCDay()) : dowAny ? dom.has(t.getUTCDate()) : dom.has(t.getUTCDate()) || dow.has(t.getUTCDay());
+    if (!dOk || !mon.has(t.getUTCMonth() + 1)) { t.setUTCHours(23, 59); continue; }
+    if (!ho.has(t.getUTCHours())) { t.setUTCMinutes(59); continue; }
+    if (mi.has(t.getUTCMinutes())) return new Date(t);
+  }
+  return null;
+}
+
+/* ---------- reading one agent run ---------- */
+const OUTCOME = {
+  running:   ['Running', 't-run'],
+  queued:    ['Queued', 't-run'],
+  published: ['Published', 't-ok'],
+  nochange:  ['No changes', 't-idle'],
+  blocked:   ['Blocked by gate', 't-warn'],
+  failed:    ['Failed', 't-warn'],
+  cancelled: ['Cancelled', 't-idle'],
+  off:       ['Skipped: agents off', 't-off'],
+  unknown:   ['Finished', 't-idle'],
+};
+function readRun(run, jobs) {
+  const runJob = jobs.find(j => / \/ run$/.test(j.name));
+  const depJob = jobs.find(j => / \/ deploy$/.test(j.name));
+  const out = {id: run.id, url: run.html_url, event: run.event, started: run.run_started_at || run.created_at, updated: run.updated_at,
+    agent: runJob ? runJob.name.replace(/ \/ run$/, '') : null, steps: [], outcome: 'unknown', detail: '', deploy: depJob ? depJob.conclusion : null};
+  if (!runJob) { out.outcome = run.status === 'completed' ? (run.conclusion === 'skipped' ? 'off' : 'unknown') : 'queued'; return out; }
+  out.url = runJob.html_url || out.url;
+  out.started = runJob.started_at || out.started;
+  out.ended = runJob.completed_at;
+  const steps = (runJob.steps || []).filter(s => !/^(Set up job|Complete job|Post )/.test(s.name));
+  out.steps = steps;
+  const step = n => steps.find(s => s.name.startsWith(n));
+  if (runJob.status !== 'completed') {
+    out.outcome = runJob.status === 'queued' || runJob.status === 'waiting' || runJob.status === 'pending' ? 'queued' : 'running';
+    const cur = steps.find(s => s.status === 'in_progress');
+    out.detail = cur ? cur.name : out.outcome === 'queued' ? 'Waiting for a runner' : 'Starting';
+    if (depJob && depJob.status === 'in_progress') out.detail = 'Deploying the site';
+    return out;
+  }
+  if (depJob && depJob.status && depJob.status !== 'completed') { out.outcome = 'running'; out.detail = 'Deploying the site'; out.ended = null; return out; }
+  const failed = steps.find(s => s.conclusion === 'failure');
+  if (runJob.conclusion === 'skipped') out.outcome = 'off';
+  else if (runJob.conclusion === 'cancelled') out.outcome = 'cancelled';
+  else if (step('Publish to main')?.conclusion === 'success') out.outcome = 'published';
+  else if (step('Quarantine failed run')?.conclusion === 'success' && failed && !/^(Run agent|Check Claude)/.test(failed.name)) { out.outcome = 'blocked'; out.detail = 'Stopped at: ' + failed.name; }
+  else if (failed) { out.outcome = 'failed'; out.detail = 'Failed at: ' + failed.name; }
+  else if (step('Check changed paths')?.conclusion === 'success') out.outcome = 'nochange';
+  return out;
+}
+
+/* ---------- state ---------- */
+const S = {agents: [], runs: [], deploys: [], issues: [], commits: {}, topics: null, audit: null, loaded: false, error: null, at: null};
+
+async function jobsFor(run) {
+  const key = 'jobs:' + run.id + ':' + run.run_attempt;
+  const hit = run.status === 'completed' ? cache.get(key) : null;
+  if (hit) return hit;
+  const jobs = (await api('/actions/runs/' + run.id + '/jobs?per_page=30')).jobs.map(j => ({
+    name: j.name, status: j.status, conclusion: j.conclusion, html_url: j.html_url, started_at: j.started_at, completed_at: j.completed_at,
+    steps: (j.steps || []).map(s => ({name: s.name, status: s.status, conclusion: s.conclusion})),
+  }));
+  if (run.status === 'completed') cache.set(key, jobs);
+  return jobs;
+}
+
+let lastSig = '';
+async function load(full) {
+  const agentRuns = (await api('/actions/workflows/agents.yml/runs?per_page=' + AGENT_RUNS)).workflow_runs || [];
+  const sig = agentRuns.map(r => r.id + r.status + r.run_attempt).join();
+  const active = agentRuns.some(r => r.status !== 'completed');
+  S.runs = await Promise.all(agentRuns.map(async r => readRun(r, await jobsFor(r))));
+  // The slower-moving parts are refetched only when something changed, to stay inside GitHub's anonymous request limit.
+  if (full || sig !== lastSig || !S.loaded) {
+    const [dep, issues, commits, yml, topics, audit] = await Promise.all([
+      api('/actions/workflows/deploy.yml/runs?per_page=6'),
+      api('/issues?state=open&per_page=30'),
+      api('/commits?sha=' + BRANCH + '&per_page=40'),
+      raw('.github/workflows/agents.yml'), raw('.github/agents/topics.md'), raw('.github/agents/audit-log.md'),
+    ]);
+    S.deploys = dep.workflow_runs || [];
+    S.issues = issues;
+    S.commits = {};
+    for (const c of commits) { const m = /^agent\(([^)]+)\):.*?run (\d+)/.exec(c.commit.message); if (m) S.commits[m[2]] = {sha: c.sha, url: c.html_url, message: c.commit.message.split('\n')[0]}; }
+    const roster = parseAgents(yml);
+    if (roster.length) S.agents = roster;
+    S.topics = topics; S.audit = audit;
+  }
+  if (!S.agents.length) S.agents = [...new Set(S.runs.map(r => r.agent).filter(Boolean))].map(name => ({name, cron: null, note: '', paths: ''}));
+  lastSig = sig; S.loaded = true; S.at = new Date(); S.error = null;
+  return active || S.runs.some(r => r.outcome === 'running' || r.outcome === 'queued');
+}
+
+/* ---------- drawing ---------- */
+const tag = (o, spin) => badge(OUTCOME[o][0], OUTCOME[o][1], spin ? 'loader' : null);
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const isLive = r => r.outcome === 'running' || r.outcome === 'queued';
+const visibleSteps = r => r.steps.filter(s => !s.name.startsWith('Quarantine') || s.conclusion === 'success' || s.conclusion === 'failure');
+const friendly = n => n.replace(/^Run actions\/checkout.*/, 'Check out the repository').replace(/^Run actions\/setup-node.*/, 'Set up Node').replace(/^Run npm ci$/, 'Install dependencies');
+
+function stat(label, ico, value, sub, attrs) {
+  return card({class: 'p-4 sm:p-5'},
+    el('div', {class: 'flex items-center justify-between gap-2 text-muted-foreground'}, el('p', {class: 'text-xs font-medium sm:text-sm'}, label), icon(ico)),
+    el('p', {...attrs, class: 'mt-2 text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl'}, value),
+    el('p', {class: 'mt-1 truncate text-xs text-muted-foreground'}, sub));
+}
+function drawStats() {
+  const live = S.runs.filter(isLive);
+  const upcoming = S.agents.map(a => ({a, t: cronNext(a.cron)})).filter(x => x.t).sort((x, y) => x.t - y.t)[0];
+  const blocked = S.issues.filter(isBlocked).length;
+  const pub = S.runs.find(r => r.outcome === 'published');
+  fill($('stats'),
+    stat('Running now', 'activity', live.length, live.length ? live.map(r => cap(r.agent || 'agent')).join(', ') : 'All agents idle'),
+    upcoming ? stat('Next run', 'clock', dur(upcoming.t - Date.now()), cap(upcoming.a.name) + ' · ' + when(upcoming.t), {'data-until': upcoming.t.toISOString()})
+             : stat('Next run', 'clock', '—', 'No schedule found'),
+    stat('Waiting on a person', 'inbox', S.issues.length, S.issues.length ? (blocked ? blocked + ' blocked ' + (blocked === 1 ? 'run' : 'runs') : 'Open issues and pull requests') : 'Nothing to review'),
+    stat('Last published', 'send', pub ? rel(pub.started).replace(' ago', '') : '—', pub ? cap(pub.agent) + ' · ' + when(pub.started) : 'No agent has published yet'));
+}
+
+function stepper(r) {
+  const steps = visibleSteps(r);
+  return el('ol', {class: 'mt-4 space-y-2'}, steps.map(s => {
+    const k = s.status === 'in_progress' ? 'cur' : s.conclusion === 'success' ? 'done' : s.conclusion === 'failure' ? 'bad' : s.conclusion === 'skipped' ? 'skip' : 'todo';
+    const dot = {cur: ['bg-primary text-primary-foreground', 'loader', 'animate-spin'], done: ['bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300', 'check'],
+      bad: ['bg-rose-100 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300', 'x'], skip: ['bg-muted text-muted-foreground', 'minus'], todo: ['border bg-card text-muted-foreground/50', 'circle']}[k];
+    return el('li', {class: cx('flex items-center gap-3 text-sm', k === 'cur' ? 'font-semibold' : k === 'todo' || k === 'skip' ? 'text-muted-foreground' : '')},
+      el('span', {class: cx('flex size-5 shrink-0 items-center justify-center rounded-full', dot[0])}, icon(dot[1], cx('size-3', dot[2]))), friendly(s.name));
+  }));
+}
+function drawNow() {
+  const live = S.runs.filter(isLive);
+  fill($('now'), live.map(r => {
+    const steps = visibleSteps(r), done = steps.filter(s => s.conclusion === 'success').length, pct = steps.length ? Math.round(done / steps.length * 100) : 0;
+    return card({class: 'border-primary/40 ring-1 ring-primary/10'},
+      el('div', {class: 'grid gap-6 p-5 md:grid-cols-2'},
+        el('div', null,
+          el('div', {class: 'flex flex-wrap items-center gap-2'}, tag(r.outcome, true), el('span', {class: 'text-xs text-muted-foreground'}, r.event === 'workflow_dispatch' ? 'Started by hand' : 'Scheduled run')),
+          el('h2', {class: 'mt-3 text-xl font-semibold tracking-tight'}, cap(r.agent || 'Agent') + ' agent is working'),
+          el('p', {class: 'mt-1 text-sm text-muted-foreground'}, 'Current step: ', el('span', {class: 'font-medium text-foreground'}, friendly(r.detail))),
+          el('p', {class: 'mt-4 text-4xl font-semibold tracking-tight tabular-nums', 'data-since': r.started}, dur(Date.now() - new Date(r.started))),
+          el('p', {class: 'text-xs text-muted-foreground'}, 'Started ' + when(r.started)),
+          el('div', {class: 'mt-4 h-2 overflow-hidden rounded-full bg-muted', role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': 'Steps finished'},
+            el('div', {class: 'h-full rounded-full bg-primary transition-all', style: 'width:' + Math.max(pct, 4) + '%'})),
+          el('p', {class: 'mt-1 text-xs text-muted-foreground'}, done + ' of ' + steps.length + ' steps finished'),
+          el('div', {class: 'mt-4'}, linkBtn(r.url, 'Open the live log', {variant: 'default', size: 'default'}))),
+        el('div', {class: 'md:border-l md:pl-6'}, el('p', {class: 'text-sm font-medium'}, 'Steps'), stepper(r))));
+  }));
+  $('now').classList.toggle('hidden', !live.length);
+}
+
+function drawSwitch() {
+  const last = S.runs.find(r => r.agent || r.outcome === 'off');
+  if (!last) return fill($('switch'), badge('No agent runs yet', 't-idle'));
+  const off = last.outcome === 'off';
+  const b = badge(off ? 'Agents off at last run' : 'Agents on at last run', off ? 't-off' : 't-ok', off ? 'alert' : 'circlecheck');
+  b.title = 'From the run on ' + when(last.started) + '. GitHub does not publish the current AGENTS_ENABLED value, so this shows what the last run saw.';
+  fill($('switch'), b);
+}
+
+function kv(label, ...value) { return el('div', {class: 'flex items-baseline justify-between gap-4 py-2'}, el('dt', {class: 'shrink-0 text-xs text-muted-foreground'}, label), el('dd', {class: 'min-w-0 text-right text-sm'}, ...value)); }
+function drawAgents() {
+  fill($('agents-actions'), linkBtn(WEB + '/actions/workflows/agents.yml', 'Run an agent now', {ico: 'play'}));
+  if (!S.agents.length) return fill($('agents'), card({class: 'md:col-span-2 xl:col-span-3'}, empty('bot', 'No agents found', 'agents.yml lists no jobs.')));
+  fill($('agents'), S.agents.map(a => {
+    const mine = S.runs.filter(r => r.agent === a.name);
+    const last = mine[0], lastReal = mine.find(r => r.outcome !== 'off') || last;
+    const next = cronNext(a.cron);
+    const state = !last ? badge('Never run') : isLive(last) ? tag(last.outcome, true)
+      : last.outcome === 'blocked' || last.outcome === 'failed' ? badge('Needs attention', 't-warn', 'alert')
+      : last.outcome === 'off' ? badge('Off at last run', 't-off') : badge('Idle');
+    const c = lastReal && S.commits[lastReal.id];
+    const did = !lastReal ? 'Has not run yet' : isLive(lastReal) ? friendly(lastReal.detail)
+      : lastReal.outcome === 'published' ? 'Published a change'
+      : lastReal.outcome === 'off' ? 'Did not run: agents were switched off' : (OUTCOME[lastReal.outcome][0] + (lastReal.detail ? '. ' + friendly(lastReal.detail.replace(/^(Stopped|Failed) at: /, '')) : ''));
+    return card({class: 'flex flex-col'},
+      el('div', {class: 'flex items-center gap-3 p-5 pb-3'},
+        el('span', {class: 'flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground'}, icon('bot', 'size-5')),
+        el('div', {class: 'min-w-0 flex-1'}, el('h3', {class: 'truncate font-semibold leading-tight tracking-tight'}, cap(a.name)), el('p', {class: 'truncate text-xs text-muted-foreground'}, a.note || 'Scheduled agent')),
+        state),
+      el('dl', {class: 'flex-1 divide-y px-5'},
+        kv('Last run', last ? [link(last.url, when(last.started)), el('span', {class: 'block text-xs text-muted-foreground'}, rel(last.started))] : '—'),
+        kv('What it did', did),
+        kv('Next run', next ? [when(next), el('span', {class: 'block text-xs text-muted-foreground'}, rel(next))] : '—'),
+        a.paths ? kv('May change', el('span', {class: 'block space-y-1'}, a.paths.split(/\s+/).filter(Boolean).map(p => el('code', {class: 'ml-1 inline-block rounded bg-muted px-1.5 py-0.5 text-xs break-all'}, p)))) : null),
+      el('div', {class: 'flex flex-wrap gap-2 border-t p-4'},
+        linkBtn(WEB + '/blob/' + BRANCH + '/.github/agents/' + encodeURIComponent(a.name) + '.md', 'Instructions'),
+        c ? linkBtn(c.url, 'Last commit', {ico: 'commit'}) : null,
+        last ? linkBtn(last.url, 'Run log', {variant: 'ghost'}) : null));
+  }));
+}
+
+const isBlocked = i => /blocked by publish gate/i.test(i.title) || (i.labels || []).some(l => l.name === 'agent-blocked');
+function drawTodo() {
+  const n = S.issues.length;
+  const rows = S.issues.map(i => {
+    const pr = !!i.pull_request, blocked = isBlocked(i);
+    return el('li', {class: 'flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4'},
+      el('div', {class: 'min-w-0 flex-1 basis-64'},
+        el('div', {class: 'flex flex-wrap items-center gap-2'},
+          badge(blocked ? 'Blocked run' : pr ? 'Pull request' : 'Issue', blocked ? 't-warn' : pr ? 't-run' : 't-idle', blocked ? 'alert' : null),
+          el('span', {class: 'text-xs text-muted-foreground'}, '#' + i.number + ' · opened ' + rel(i.created_at))),
+        el('p', {class: 'mt-1.5 text-sm font-medium break-words'}, i.title),
+        el('p', {class: 'mt-0.5 text-xs text-muted-foreground'}, blocked ? 'The publish gate stopped this run. Nothing from it went live; its work is parked on a branch.'
+          : pr ? 'An agent or a person proposed a change. It goes live only when merged.' : 'Open issue on the repository.')),
+      el('div', {class: 'flex shrink-0 gap-2'},
+        linkBtn(i.html_url, blocked ? 'Review run' : pr ? 'Review and merge' : 'Open issue', {variant: blocked || pr ? 'default' : 'outline', size: 'default'})));
+  });
+  fill($('todo-card'), card({class: 'h-full'},
+    cardHeader(el('span', {class: 'flex items-center gap-2'}, 'Waiting on a person', n ? badge(String(n), 't-warn') : null),
+      'Blocked runs and pull requests that need a decision. Each button opens the item in GitHub.',
+      linkBtn(WEB + '/issues', 'View all in GitHub')),
+    n ? el('ul', {class: 'divide-y border-t'}, rows)
+      : el('div', {class: 'border-t'}, empty('circlecheck', 'Nothing is waiting', 'No blocked runs, open issues or pull requests.'))));
+}
+
+function drawNext() {
+  const head = (extra) => cardHeader('Up next for content', 'The first unticked topics in the backlog. The agent takes the top one.', extra);
+  if (S.topics == null) return fill($('next-card'), card({class: 'h-full'}, head(), el('div', {class: 'border-t'}, empty('alert', 'Could not read topics.md'))));
+  const open = [...S.topics.matchAll(/^\s*[-*]\s*\[ \]\s*(.+)$/gm)].map(m => m[1].trim());
+  const done = [...S.topics.matchAll(/^\s*[-*]\s*\[[xX]\]/gm)].length;
+  fill($('next-card'), card({class: 'h-full'},
+    head(linkBtn(WEB + '/blob/' + BRANCH + '/.github/agents/topics.md', 'Edit backlog')),
+    open.length ? el('ol', {class: 'divide-y border-t'}, open.slice(0, 6).map((t, i) => el('li', {class: 'flex items-start gap-3 px-5 py-3 text-sm'},
+        el('span', {class: cx('flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums', i ? 'bg-muted text-muted-foreground' : 'bg-primary text-primary-foreground')}, i + 1),
+        el('span', {class: cx('min-w-0 flex-1', !i && 'font-medium')}, t), !i ? badge('Next', 't-run') : null)))
+      : el('div', {class: 'border-t'}, empty('check', 'The backlog is empty', 'Add topics to topics.md to give the content agent work.')),
+    el('p', {class: 'border-t px-5 py-3 text-xs text-muted-foreground'}, open.length + ' topics waiting · ' + done + ' written')));
+}
+
+async function showFiles(sha, box, btn) {
+  btn.disabled = true; fill(btn, icon('loader', 'size-3.5 animate-spin'), 'Loading');
+  try {
+    let files = cache.get('files:' + sha);
+    if (!files) { files = (await api('/commits/' + sha)).files.map(f => ({name: f.filename, add: f.additions, del: f.deletions, status: f.status})); cache.set('files:' + sha, files); }
+    fill(box, el('ul', {class: 'mt-3 divide-y rounded-lg border bg-muted/40 text-xs'}, files.map(f => el('li', {class: 'flex items-center justify-between gap-3 px-3 py-2'},
+      el('span', {class: 'min-w-0 break-all font-mono'}, f.status === 'added' ? badge('New', 't-ok') : f.status === 'removed' ? badge('Removed', 't-warn') : null, ' ', f.name),
+      el('span', {class: 'shrink-0 tabular-nums'}, el('span', {class: 'text-emerald-700 dark:text-emerald-300'}, '+' + f.add), ' ', el('span', {class: 'text-rose-700 dark:text-rose-300'}, '−' + f.del))))));
+    btn.remove();
+  } catch (e) { btn.disabled = false; fill(btn, 'Show files changed', icon('chevron', 'size-3.5')); fill(box, el('p', {class: 'mt-2 text-xs text-muted-foreground'}, e.message)); }
+  drawQuota();
+}
+
+let tab = 'runs';
+function runsPanel() {
+  const done = S.runs.filter(r => !isLive(r));
+  if (!done.length) return empty('bot', 'No agent has run yet', 'Finished runs appear here with what they published.');
+  const dotCls = {'t-ok': 'bg-emerald-500', 't-warn': 'bg-rose-500', 't-off': 'bg-amber-500', 't-idle': 'bg-muted-foreground/40', 't-run': 'bg-primary'};
+  return el('ol', {class: 'px-5 py-2'}, done.map((r, i) => {
+    const c = S.commits[r.id], box = el('div');
+    const more = c ? el('button', {type: 'button', class: btnClass('ghost', 'sm'), on: {click: e => showFiles(c.sha, box, e.currentTarget)}}, 'Show files changed', icon('chevron', 'size-3.5')) : null;
+    return el('li', {class: 'relative flex gap-4 pb-6 last:pb-2'},
+      i < done.length - 1 ? el('span', {class: 'absolute left-[5px] top-4 h-full w-px bg-border', 'aria-hidden': 'true'}) : null,
+      el('span', {class: cx('relative mt-1.5 size-[11px] shrink-0 rounded-full ring-4 ring-card', dotCls[OUTCOME[r.outcome][1]])}),
+      el('div', {class: 'min-w-0 flex-1'},
+        el('div', {class: 'flex flex-wrap items-center gap-x-3 gap-y-1'},
+          el('span', {class: 'font-semibold'}, r.agent ? cap(r.agent) : 'Agents'), tag(r.outcome),
+          el('span', {class: 'ml-auto text-xs text-muted-foreground tabular-nums'}, when(r.started))),
+        el('p', {class: 'mt-1 text-sm text-muted-foreground'},
+          [r.event === 'workflow_dispatch' ? 'Started by hand' : 'Scheduled', r.ended ? 'took ' + dur(new Date(r.ended) - new Date(r.started)) : null,
+           r.detail ? friendly(r.detail) : null, r.outcome === 'published' && r.deploy ? (r.deploy === 'success' ? 'deployed to the live site' : 'deploy ' + r.deploy) : null].filter(Boolean).join(' · ')),
+        el('div', {class: 'mt-2 flex flex-wrap gap-2'}, c ? linkBtn(c.url, 'Commit ' + c.sha.slice(0, 7), {ico: 'commit'}) : null, linkBtn(r.url, 'Run log', {variant: 'ghost'}), more),
+        box));
+  }));
+}
+function deploysPanel() {
+  if (!S.deploys.length) return empty('send', 'No deploys yet');
+  return el('ul', {class: 'divide-y'}, S.deploys.map(d => {
+    const live = d.status !== 'completed', ok = d.conclusion === 'success';
+    return el('li', {class: 'flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3'},
+      badge(live ? 'Deploying' : ok ? 'Live' : cap(d.conclusion || 'unknown'), live ? 't-run' : ok ? 't-ok' : 't-warn', live ? 'loader' : null),
+      el('span', {class: 'min-w-0 flex-1 basis-56 truncate text-sm font-medium'}, d.display_title || 'Deploy'),
+      el('span', {class: 'text-xs text-muted-foreground tabular-nums'}, when(d.run_started_at || d.created_at)),
+      linkBtn(d.html_url, 'Log', {variant: 'ghost'}));
+  }));
+}
+function auditPanel() {
+  if (S.audit == null) return empty('alert', 'Could not read audit-log.md');
+  const body = S.audit.replace(/^# .*\n+/, '').replace(/^Agents append dated entries here\..*\n*/m, '').trim();
+  return body ? el('pre', {class: 'max-h-80 overflow-auto whitespace-pre-wrap px-5 py-4 font-mono text-xs leading-relaxed'}, body.split('\n').slice(-80).join('\n'))
+    : empty('clock', 'No entries yet', 'The audit and refresh agents write here when they run.');
+}
+function drawWork() {
+  const tabs = [['runs', 'Agent runs', S.runs.filter(r => !isLive(r)).length], ['deploys', 'Site deploys', S.deploys.length], ['audit', 'Audit log', null]];
+  const list = el('div', {role: 'tablist', 'aria-label': 'Previous work', class: 'inline-flex h-9 items-center rounded-lg bg-muted p-1 text-muted-foreground'},
+    tabs.map(([id, label, n]) => el('button', {type: 'button', role: 'tab', id: 'tab-' + id, 'aria-selected': String(tab === id), 'aria-controls': 'work-panel', tabindex: tab === id ? 0 : -1,
+      class: cx('inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', tab === id && 'bg-card text-foreground shadow-sm'),
+      on: {click: () => { tab = id; drawWork(); $('tab-' + id).focus(); },
+           keydown: e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; const ix = tabs.findIndex(t => t[0] === tab); tab = tabs[(ix + d + tabs.length) % tabs.length][0]; drawWork(); $('tab-' + tab).focus(); }}},
+      label, n != null ? el('span', {class: 'rounded bg-background/70 px-1.5 text-xs tabular-nums'}, n) : null)));
+  fill($('work-card'), card(null,
+    cardHeader('Previous work', 'Every agent run, newest first, with what it published. Each publish redeploys the site.', list),
+    el('div', {id: 'work-panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + tab, class: 'border-t'}, tab === 'runs' ? runsPanel() : tab === 'deploys' ? deploysPanel() : auditPanel())));
+}
+
+function drawQuota() {
+  $('quota').textContent = quota == null ? '' : 'GitHub allows 60 anonymous requests an hour from one network; ' + quota + ' are left'
+    + (quotaReset ? ', renewing at ' + fmtT.format(quotaReset) : '') + '.';
+}
+function drawError() {
+  fill($('error'), S.error ? el('div', {role: 'alert', class: 'flex items-start gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-900 dark:border-rose-400/30 dark:bg-rose-400/10 dark:text-rose-200'},
+    icon('alert', 'mt-0.5 size-4'), el('div', null, el('p', {class: 'font-semibold'}, S.error.limited ? 'GitHub request limit reached' : 'Could not update'),
+      el('p', {class: 'mt-0.5'}, (S.error.limited ? 'The hourly limit for anonymous requests is used up' + (quotaReset ? ' until ' + fmtT.format(quotaReset) : '') + '.' : S.error.message + '.')
+        + (S.loaded ? ' Showing the last data loaded.' : ' Try again shortly.')))) : null);
+}
+function drawSkeleton() {
+  fill($('stats'), [0, 1, 2, 3].map(() => card({class: 'p-5'}, skeleton('h-4 w-24'), skeleton('mt-3 h-8 w-20'), skeleton('mt-2 h-3 w-32'))));
+  fill($('agents'), [0, 1, 2].map(() => card({class: 'p-5'}, skeleton('h-10 w-40'), skeleton('mt-5 h-4 w-full'), skeleton('mt-3 h-4 w-5/6'), skeleton('mt-3 h-4 w-2/3'))));
+  fill($('todo-card'), card({class: 'p-5'}, skeleton('h-6 w-48'), skeleton('mt-4 h-16 w-full')));
+  fill($('next-card'), card({class: 'p-5'}, skeleton('h-6 w-40'), skeleton('mt-4 h-16 w-full')));
+  fill($('work-card'), card({class: 'p-5'}, skeleton('h-6 w-40'), skeleton('mt-4 h-24 w-full')));
+  fill($('switch'), skeleton('h-6 w-36'));
+}
+function draw() {
+  drawError();
+  if (S.loaded) { drawSwitch(); drawStats(); drawNow(); drawAgents(); drawTodo(); drawNext(); drawWork(); }
+  $('updated').textContent = S.at ? 'Updated ' + fmtT.format(S.at) : '';
+  drawQuota();
+}
+
+/* ---------- header controls ---------- */
+const refreshBtn = $('refresh'), themeBtn = $('theme');
+refreshBtn.className = btnClass('outline', 'default');
+themeBtn.className = btnClass('ghost', 'icon');
+const setRefresh = busy => { refreshBtn.disabled = busy; fill(refreshBtn, icon('refresh', cx('size-4', busy && 'animate-spin')), 'Refresh'); };
+const setTheme = () => fill(themeBtn, icon(document.documentElement.classList.contains('dark') ? 'sun' : 'moon'));
+themeBtn.addEventListener('click', () => { const dark = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('agentdash:theme', dark ? 'dark' : 'light'); } catch {} setTheme(); });
+setTheme(); fill($('logo'), icon('bot', 'size-5'));
+
+/* ---------- loop ---------- */
+let timer = null, busy = false, due = 0;
+async function tick(full) {
+  if (busy) return;
+  busy = true; setRefresh(true); clearTimeout(timer);
+  let active = false;
+  try { active = await load(full); } catch (e) { S.error = e; }
+  draw();
+  busy = false; setRefresh(false);
+  const low = quota != null && quota < 6;
+  const wait = low && quotaReset ? Math.max(IDLE_MS, quotaReset - Date.now() + 5e3) : active ? ACTIVE_MS : IDLE_MS;
+  due = Date.now() + wait;
+  timer = setTimeout(() => { if (!document.hidden) tick(false); }, wait);
+}
+refreshBtn.addEventListener('click', () => tick(true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() >= due) tick(false); });
+setInterval(() => {
+  document.querySelectorAll('[data-since]').forEach(n => n.textContent = dur(Date.now() - new Date(n.dataset.since)));
+  document.querySelectorAll('[data-until]').forEach(n => n.textContent = dur(new Date(n.dataset.until) - Date.now()));
+}, 1000);
+
+const rl = $('repolink'); rl.href = WEB + '/actions'; rl.textContent = REPO;
+window.__agentdash = {readRun, cronNext, parseAgents, S, draw};   // for tests
+drawSkeleton();
+tick(true);
+})();
+</script>
+</body>
+</html>
