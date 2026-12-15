@@ -82,6 +82,15 @@ jobs:
             --max-turns ${{ inputs.max_turns }}
             --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npm run verify),Bash(npm run check:content),Bash(npm run build),Bash(date:*),Bash(ls:*),Bash(cat:*)"
 
+      # The action hides Claude's output. This repo is public, so print only the final
+      # error, never the full transcript.
+      - name: Show agent error
+        if: failure() && steps.agent.outcome == 'failure'
+        run: |
+          jq -r '(if type == "array" then .[] else . end) | select(.type == "result")
+            | "subtype: \(.subtype)", (.result // empty), (.errors // [] | .[] | tostring)' \
+            "$RUNNER_TEMP/claude-execution-output.json" 2>/dev/null | tail -20 | tee "$RUNNER_TEMP/agent-error.log" || true
+
       - name: Check changed paths
         id: paths
         run: |
@@ -107,7 +116,8 @@ jobs:
 
       - name: Publish to main
         id: publish
-        if: steps.paths.outputs.none != 'true'
+        # Runs started from another branch are tests: gate the changes, never publish them.
+        if: steps.paths.outputs.none != 'true' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "site-agent[bot]"
           git config user.email "site-agent@users.noreply.github.com"
@@ -132,9 +142,14 @@ jobs:
           Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           ${{ steps.paths.outputs.reason }}
 
+          Agent error, if it stopped early:
+          \`\`\`
+          $(cat "$RUNNER_TEMP/agent-error.log" 2>/dev/null || true)
+          \`\`\`
+
           Last lines of the gate:
           \`\`\`
-          $(tail -40 verify.log 2>/dev/null)
+          $(tail -40 verify.log 2>/dev/null || true)
           \`\`\`"
           gh issue create --title "Agent ${{ inputs.job }} blocked by publish gate" --body "$body" --label agent-blocked || gh issue create --title "Agent ${{ inputs.job }} blocked by publish gate" --body "$body"
 
