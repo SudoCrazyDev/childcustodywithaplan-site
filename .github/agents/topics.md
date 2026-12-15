@@ -3,7 +3,7 @@
 The content agent takes the first unchecked item, writes it, and ticks it.
 Humans can add, reorder or delete items at any time.
 
-- [ ] How do Maryland courts decide child custody?
+- [x] How do Maryland courts decide child custody? (`how-maryland-courts-decide-child-custody`)
 - [ ] What is the difference between legal and physical custody in Maryland?
 - [ ] At what age can a child choose which parent to live with in Maryland?
 - [ ] How do I modify a custody order in Maryland?
