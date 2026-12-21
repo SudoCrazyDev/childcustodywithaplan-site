@@ -53,7 +53,7 @@ export const SERVICES: Service[] = [
       'Maryland child custody attorneys in Rockville & Baltimore. We protect your children and parental rights — for mothers and fathers. Call (240) 326-7712.',
     h1: 'Child Custody Attorney in Maryland',
     lede:
-      'Your children are your most important priority. Our Maryland child custody attorneys combine strategic legal excellence with genuine compassion to fight for custody arrangements that protect your children and preserve your relationship with them — for both mothers and fathers.',
+      'Our Maryland child custody attorneys represent mothers and fathers in custody cases across Maryland, from our offices in Rockville and Baltimore. Whether you are separating, divorcing or were never married to your child’s other parent, we work toward a custody arrangement that protects your children and your relationship with them.',
     image: childCustody,
     imageAlt: 'Parent holding a child’s hand — Maryland child custody attorney',
     highlights: ['Physical & legal custody', 'Fathers’ rights', 'Parenting plans', 'Emergency custody'],
@@ -353,13 +353,13 @@ export const SERVICES: Service[] = [
     name: 'High Net Worth Divorce',
     short: 'High Net Worth Divorce',
     blurb:
-      'Complex, high-stakes divorces demand specialized expertise. We protect your wealth, investments, business interests, and financial legacy with discretion.',
+      'Complex, high-stakes divorces demand careful financial work. We protect your wealth, investments, business interests, and financial legacy with discretion.',
     title: 'High Net Worth Divorce Attorney in Maryland',
     description:
       'Maryland high net worth divorce attorneys protecting complex assets, equity compensation, and business interests. Discreet counsel in Rockville & Baltimore.',
     h1: 'High Net Worth Divorce Attorney in Maryland',
     lede:
-      'When significant wealth, complex assets, and sophisticated financial structures are involved, your divorce demands more than a general practitioner. We bring specialized expertise, strategic sophistication, and discretion to protect what you have built.',
+      'When significant wealth, complex assets, and sophisticated financial structures are involved, your divorce demands more than a general practitioner. We bring focused financial analysis, careful strategy, and discretion to protect what you have built.',
     image: hnw,
     imageAlt: 'Executive office — Maryland high net worth divorce attorney',
     ctaLabel: 'Confidential Consultation',
@@ -569,7 +569,7 @@ export const SERVICES: Service[] = [
       'Maryland business divorce attorneys handling valuation, ownership disputes, and division of LLCs, partnerships, and corporations.',
     h1: 'Divorces Involving Businesses in Maryland',
     lede:
-      'When a business is part of the marital estate, your divorce becomes far more complex. Our Maryland business divorce attorneys bring the specialized knowledge needed to protect your ownership interest, business value, and financial legacy.',
+      'When a business is part of the marital estate, your divorce becomes far more complex. Our Maryland business divorce attorneys focus on protecting your ownership interest, business value, and financial legacy.',
     image: business,
     imageAlt: 'Business owner reviewing valuation reports during a Maryland divorce',
     highlights: ['Business valuation', 'Marital vs. separate', 'Buy-out structures', 'Goodwill exclusions'],
