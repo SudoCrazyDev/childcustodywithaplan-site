@@ -1,5 +1,5 @@
 ---
-title: 'How Is Legal Custody Different From Physical Custody in Maryland?'
+title: 'How Do Legal and Physical Custody Differ in Maryland?'
 description: 'Legal custody vs. physical custody in Maryland: who makes major decisions, where the child lives, and how sole and joint custody work.'
 category: 'Child Custody'
 pubDate: 2026-12-21

@@ -39,3 +39,39 @@ Agents append dated entries here. Newest at the bottom.
 - Other ledes still lead with marketing rather than "what and who" (Divorce, Professionals). Left as-is to keep edits small.
 - `check-content.mjs` could also scan `src/data/*.ts` for banned wording. Not changed here: the gate is not this job's to edit.
 - Custody Modification page says "the strategy to succeed"; worth an attorney's look as a possible implied outcome.
+
+## 2026-12-24 — weekly SEO / AEO audit
+
+**Checked**
+- `npm run verify`: passed before and after changes (`check-content: 0 error(s)`).
+- Live site: `/`, `/child-custody`, `/robots.txt`, `/llms.txt`, `/sitemap-index.xml`, a blog post, `http://` and `https://www.`.
+  The redirect loop logged on 2026-12-21 is fixed: every URL returns `200`, and `http://` makes one `301` to `https://`.
+  Live `robots.txt` and `llms.txt` match the build; the live sitemap lists the same 19 URLs (only `lastmod` differs).
+- Built HTML in `dist/` (21 pages): title/description length, FAQ sections, practice-page ledes, JSON-LD
+  (`dateModified`, `author`, `areaServed`, `@id` references), image `alt`/`width`/`height`, inbound internal links.
+  All images have `alt`, `width` and `height`; all JSON-LD parses and every `@id` reference resolves; both blog posts
+  have 3 inbound links.
+
+**Fixed**
+1. `/blog/legal-vs-physical-custody-maryland` title was 65 characters; now "How Do Legal and Physical Custody Differ in
+   Maryland?" (53). URL unchanged.
+2. `/divorce` lede led with marketing; it now says the firm represents spouses in contested and uncontested Maryland
+   divorces from Rockville and Baltimore. No statement of law added.
+3. `/divorce-lawyer-for-professionals` lede now says who the page is for (physicians, attorneys, executives, business
+   owners divorcing in Maryland) in the first sentence.
+4. Same page: "can overwhelm attorneys without specialized experience" (reads as a specialist claim, MRPC 19-307.4)
+   became "call for careful financial analysis".
+5. `/child-custody-modification`: "strategy to succeed" (implied outcome, flagged last week) became "strategy the
+   request calls for".
+
+**Left for a human**
+- **`https://www.childcustodywithaplan.com/` serves a different app** (page title "Divorce with a Plan — Finance
+  Platform"), not this site and not a redirect. The host nginx is routing `www` to another app's server block. Fix: add
+  `www.childcustodywithaplan.com` to this site's `server_name` (or a 301 to the bare domain). Off limits for agents.
+- Practice and static pages still have no `dateModified` in JSON-LD (no truthful date source in `src/data/services.ts`;
+  see 2026-12-21 entry).
+- Home page has no FAQ section; needs verified legal answers, better done by the content job.
+- `/asset-division` still has outcome-leaning wording: "fight to make sure that fairness works in your favor" (lede),
+  "fight to make sure the division ... is truly fair to you" (description), "make sure you receive your fair share".
+  Worth an attorney's look; not changed to keep this run to 5 edits.
+- `/child-custody-modification` lede ("Life changes. ...") does not say who the page is for until later; low priority.

@@ -194,7 +194,7 @@ export const SERVICES: Service[] = [
       {
         type: 'pair',
         items: [
-          { title: 'Seeking Modification', paras: ['If your circumstances have changed and the existing order no longer serves your children, we build a compelling case for modification — with the documentation, expert testimony, and strategy to succeed.'] },
+          { title: 'Seeking Modification', paras: ['If your circumstances have changed and the existing order no longer serves your children, we build a compelling case for modification — with the documentation, expert testimony, and strategy the request calls for.'] },
           { title: 'Defending Against Modification', paras: ['If the other parent is trying to change an arrangement that is working for your children, we challenge the claimed material change and advocate for the stability your children rely on.'] },
         ],
       },
@@ -226,7 +226,7 @@ export const SERVICES: Service[] = [
       'Maryland divorce attorneys in Rockville & Baltimore for contested and uncontested divorce, custody, support, and property. Call (240) 326-7712.',
     h1: 'Divorce Attorney in Maryland',
     lede:
-      'Divorce is one of the most significant legal proceedings you will ever face. We provide the strategic representation, compassionate counsel, and decisive advocacy you need to protect your rights and secure your future.',
+      'Our Maryland divorce attorneys represent spouses in contested and uncontested divorce cases across Maryland, from our offices in Rockville and Baltimore. Whether you are thinking about separating or are already in court, we work to protect your rights, your finances and your relationship with your children.',
     image: divorce,
     imageAlt: 'Couple meeting with a Maryland divorce attorney',
     highlights: ['Contested & uncontested', 'Settlement agreements', 'Custody & support', 'Trial-ready'],
@@ -507,7 +507,7 @@ export const SERVICES: Service[] = [
       'Maryland divorce lawyers for physicians, executives, attorneys, and business owners. We protect complex income, practices, and reputations.',
     h1: 'Divorce Lawyer for Professionals in Maryland',
     lede:
-      'As a physician, attorney, executive, or business owner, your divorce involves stakes that go far beyond personal relationships. Your income, practice, reputation, and career are all on the line. We understand your world.',
+      'We represent physicians, attorneys, executives and business owners going through divorce in Maryland, from our offices in Rockville and Baltimore. In these cases your income, practice, reputation and career can all be affected, so we plan for those issues from the start.',
     image: professionals,
     imageAlt: 'Professional reviewing documents — Maryland divorce lawyer for professionals',
     highlights: ['Complex compensation', 'Professional goodwill', 'Licensing & reputation', 'Non-competes'],
@@ -516,7 +516,7 @@ export const SERVICES: Service[] = [
         type: 'prose',
         heading: 'When Your Career Is Part of the Equation',
         paras: [
-          'Professionals invest years building their careers, practices, and reputations. A poorly managed divorce can put all of it at risk. Multiple income streams, deferred compensation, professional goodwill, and business interests can overwhelm attorneys without specialized experience.',
+          'Professionals invest years building their careers, practices, and reputations. A poorly managed divorce can put all of it at risk. Multiple income streams, deferred compensation, professional goodwill, and business interests call for careful financial analysis.',
           'We know how to analyze complex compensation packages, contest improper business valuations, and protect your professional reputation throughout the process. This work often overlaps with our [high net worth divorce](/high-net-worth-divorce) and [asset division](/asset-division) practices.',
         ],
       },
