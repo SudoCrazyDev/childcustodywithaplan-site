@@ -5,7 +5,7 @@ Humans can add, reorder or delete items at any time.
 
 - [x] How do Maryland courts decide child custody? (`how-maryland-courts-decide-child-custody`)
 - [x] What is the difference between legal and physical custody in Maryland? (`legal-vs-physical-custody-maryland`)
-- [ ] At what age can a child choose which parent to live with in Maryland?
+- [x] At what age can a child choose which parent to live with in Maryland? (`can-child-choose-which-parent-maryland`)
 - [ ] How do I modify a custody order in Maryland?
 - [ ] What counts as a material change in circumstances for custody in Maryland?
 - [ ] Can I move out of Maryland with my child after a custody order?

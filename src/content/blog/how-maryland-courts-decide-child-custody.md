@@ -3,7 +3,7 @@ title: 'How Do Maryland Courts Decide Child Custody?'
 description: 'How Maryland judges decide custody: the best interest standard, the 16 factors in Family Law § 9-201, and the safety rules that come first.'
 category: 'Child Custody'
 pubDate: 2026-12-15
-updatedDate: 2026-12-21
+updatedDate: 2026-12-28
 answer: >-
   Maryland courts decide child custody based on the best interest of the child. Since
   October 1, 2025, Maryland Family Law § 9-201 lists factors a judge may consider, such as
@@ -115,6 +115,9 @@ physical custody is in the child's best interest, the court **may consider**:
 
 The list above paraphrases the statute. Read the full text of § 9-201 on the Maryland
 General Assembly's website for the exact wording.
+
+For how factor 15 works in practice, including the special rule for children 16 and older,
+see [at what age a child can choose a parent in Maryland](/blog/can-child-choose-which-parent-maryland).
 
 ## Why did Maryland put the factors into a statute?
 
