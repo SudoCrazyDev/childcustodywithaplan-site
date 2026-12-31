@@ -75,3 +75,43 @@ Agents append dated entries here. Newest at the bottom.
   "fight to make sure the division ... is truly fair to you" (description), "make sure you receive your fair share".
   Worth an attorney's look; not changed to keep this run to 5 edits.
 - `/child-custody-modification` lede ("Life changes. ...") does not say who the page is for until later; low priority.
+
+## 2026-12-31 — weekly SEO / AEO audit
+
+**Checked**
+- `npm run verify`: passed before and after changes (`check-content: 0 error(s)`).
+- Live site: `/`, `/child-custody`, `/robots.txt`, `/llms.txt`, `/sitemap-index.xml`, `/sitemap-0.xml`, `http://` and
+  `https://www.`. All return `200` with no redirects; `http://` makes one `301` to `https://`. Live `robots.txt` and
+  `llms.txt` are identical to the build, and the live sitemap lists the same URLs as `dist/`.
+- Built HTML in `dist/` (22 pages): title/description length, FAQ sections, practice-page ledes, JSON-LD
+  (`dateModified`, `author`, `areaServed`, `@id` references), image `alt`/`width`/`height`, inbound internal links.
+  All titles ≤ 62 characters and descriptions ≤ 160. All images have `alt`, `width` and `height`. All JSON-LD parses
+  and every `@id` reference resolves. All three blog posts have 3 or more inbound links (the newest,
+  `/blog/can-child-choose-which-parent-maryland`, has 3).
+
+**Fixed** (all in `src/data/services.ts`; no statement of law added or changed; no URLs changed)
+1. `/asset-division` blurb: "fight to make sure the division ... is truly fair to you" (implied outcome) now says the
+   attorneys work to identify, value and present every asset.
+2. `/asset-division` lede: now opens with who the page is for (Maryland spouses dividing a home, retirement accounts,
+   investments or a business). "fight to make sure that fairness works in your favor" became "help you build a clear,
+   well-documented case for how that property should be divided".
+3. `/asset-division` hidden-assets callout: heading "We Find What Others Miss" (comparative claim the firm cannot back
+   up) became "Tracing the Full Picture"; "make sure you receive your fair share" became "so the court can divide it on
+   accurate numbers".
+4. `/child-custody-modification` lede now opens with who it is for (parents seeking or responding to a change to a
+   Maryland custody order) instead of "Life changes."
+5. `/divorces-involving-businesses`: "requires specific expertise" (reads as an expertise claim, MRPC 19-307.4) became
+   "calls for careful financial and legal analysis".
+
+**Left for a human**
+- **`https://www.childcustodywithaplan.com/` still serves another app** ("Divorce with a Plan — Finance Platform").
+  Needs a host nginx change (add `www` to this site's `server_name` or 301 it to the bare domain). Off limits for agents.
+- Practice and static pages still have no `dateModified` in JSON-LD; there is no truthful date source in
+  `src/data/services.ts` (see 2026-12-21 entry).
+- Home page still has no FAQ section; it needs verified legal answers, better done by the content job.
+- Remaining "fight" wording on `/child-custody` ("ready to fight for your family", sidebar "We fight for
+  arrangements..."), home page and About ("We fight hard"). These describe effort rather than outcomes, so they were left;
+  worth an attorney's look for tone.
+- `/divorces-involving-businesses` sidebar says "Business valuation disputes are won or lost at the strategy stage";
+  `/divorce-lawyer-for-professionals` says "We protect your reputation with employers, boards, and licensing
+  authorities", which could read as a promise. Worth an attorney's look.

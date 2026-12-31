@@ -151,7 +151,7 @@ export const SERVICES: Service[] = [
       'Maryland custody modification lawyers helping parents seek or defend changes to custody orders. Rockville & Baltimore offices. Call (240) 326-7712.',
     h1: 'Child Custody Modification Lawyer in Maryland',
     lede:
-      'Life changes. When circumstances shift significantly after a custody order, Maryland law provides a path to modify that order so it reflects your children’s current needs and your family’s new reality. We help you navigate that process strategically.',
+      'We represent Maryland parents who want to change an existing custody order, and parents responding to a request to change one. When circumstances shift significantly after a custody order, Maryland law provides a path to modify that order so it reflects your children’s current needs and your family’s new reality. We help you navigate that process strategically.',
     image: custodyMod,
     imageAlt: 'Family reviewing a new custody arrangement — Maryland custody modification lawyer',
     highlights: ['Material change analysis', 'Seeking or defending', 'Relocation cases', 'Emergency modifications'],
@@ -283,13 +283,13 @@ export const SERVICES: Service[] = [
     name: 'Asset Division',
     short: 'Asset Division',
     blurb:
-      'Maryland equitable distribution is not a 50/50 guarantee. Our attorneys fight to make sure the division of marital property is truly fair to you.',
+      'Maryland equitable distribution is not a 50/50 guarantee. Our attorneys work to identify, value and present every asset so the court sees the full picture.',
     title: 'Asset Division in Maryland Divorce | Equitable Distribution',
     description:
       'Maryland asset division attorneys protecting your share of marital property — real estate, retirement, investments, and businesses.',
     h1: 'Asset Division in Maryland Divorce',
     lede:
-      'Maryland’s equitable distribution law does not mean a simple 50/50 split. It means the court divides marital property in a way that is fair given all the circumstances. Our attorneys fight to make sure that fairness works in your favor.',
+      'This page is for spouses in Maryland who are divorcing and need to divide a home, retirement accounts, investments or a business. Maryland’s equitable distribution law does not mean a simple 50/50 split. It means the court divides marital property in a way that is fair given all the circumstances. Our attorneys help you build a clear, well-documented case for how that property should be divided.',
     image: assetDivision,
     imageAlt: 'Financial documents reviewed during a Maryland asset division case',
     highlights: ['Marital vs. non-marital', 'Retirement & QDROs', 'Business interests', 'Hidden assets'],
@@ -333,10 +333,10 @@ export const SERVICES: Service[] = [
       },
       {
         type: 'callout',
-        heading: 'Hidden Assets: We Find What Others Miss',
+        heading: 'Hidden Assets: Tracing the Full Picture',
         paras: [
           'In high-conflict divorces, spouses sometimes conceal assets through undervalued businesses, hidden accounts, deferred compensation, or transfers to third parties.',
-          'We work with forensic accountants, business valuation experts, and financial analysts to uncover the complete picture of marital wealth and make sure you receive your fair share.',
+          'We work with forensic accountants, business valuation experts, and financial analysts to uncover the complete picture of marital wealth so the court can divide it on accurate numbers.',
         ],
       },
     ],
@@ -579,7 +579,7 @@ export const SERVICES: Service[] = [
         heading: 'The Unique Challenges of Business Divorce',
         paras: [
           'When one or both spouses own a business, divorce becomes significantly more involved than a typical property case. Ownership, valuation, contribution, and continuity must all be addressed — often at the same time.',
-          'Maryland courts treat business interests as potentially marital property subject to equitable distribution. Deciding how much of a business is marital, how to value it, and how to divide it without destroying it requires specific expertise.',
+          'Maryland courts treat business interests as potentially marital property subject to equitable distribution. Deciding how much of a business is marital, how to value it, and how to divide it without destroying it calls for careful financial and legal analysis.',
           'We collaborate with business valuation experts, forensic accountants, and financial advisors so every dimension of your business interest is identified, valued, and protected. See also [high net worth divorce](/high-net-worth-divorce) and [asset division](/asset-division).',
         ],
       },
